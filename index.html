@@ -3,7 +3,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SICHROEL GROUP</title>
 <style>
 *{box-sizing:border-box}
@@ -11,60 +11,135 @@ body{margin:0;background:#080d18;color:#edf2ff;font-family:Arial,sans-serif}
 header{padding:22px;background:#111a2c;border-bottom:1px solid #26334c}
 .logo{font-size:22px;font-weight:bold;letter-spacing:2px}
 .sub{font-size:12px;color:#91a2c2;margin-top:7px}
-main{max-width:950px;margin:auto;padding:18px}
-.status,.card{background:#121c2e;border:1px solid #273650;border-radius:12px;padding:17px;margin-bottom:14px}
+main{max-width:900px;margin:auto;padding:18px}
+.status,.card{background:#121c2e;border:1px solid #273650;border-radius:12px;padding:16px;margin-bottom:13px}
 .status span{color:#4ce0a2;font-weight:bold}
-h2{font-size:18px;margin:24px 0 13px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card h3{font-size:14px;margin:0 0 8px}
+h2{font-size:18px;margin:25px 0 13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card h3{font-size:14px;margin:0 0 7px}
 .card p{font-size:12px;color:#9aabc8;margin:0}
-button{background:#3678e8;color:white;border:0;border-radius:8px;padding:13px;width:100%;font-weight:bold;margin-top:12px}
-iframe{width:100%;height:720px;border:0;border-radius:10px;background:#0b1424}
-a{color:#8bb7ff}
+input,textarea,select{width:100%;padding:13px;margin-top:10px;background:#0b1424;border:1px solid #34445e;border-radius:8px;color:white;font-size:14px}
+textarea{min-height:125px;resize:vertical}
+button{width:100%;background:#3678e8;color:white;border:0;padding:14px;border-radius:9px;font-weight:bold;margin-top:13px}
+button:disabled{opacity:.5}
+#hasil{white-space:pre-wrap;line-height:1.7;font-size:14px;overflow-wrap:anywhere}
+#pesan{font-size:13px;color:#91a2c2;margin-top:12px}
 footer{text-align:center;color:#71809d;padding:25px;font-size:12px}
-@media(max-width:450px){.grid{grid-template-columns:1fr}iframe{height:680px}}
+@media(max-width:450px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">SICHROEL GROUP</div>
- <div class="sub">AI EDUCATIONAL VIDEO PRODUCTION STUDIO</div>
+<div class="logo">SICHROEL GROUP</div>
+<div class="sub">AI EDUCATIONAL VIDEO PRODUCTION STUDIO</div>
 </header>
+
 <main>
- <div class="status">
-  <strong>SYSTEM STATUS</strong><br><br>
-  <span>● DASHBOARD ONLINE</span>
-  <p class="sub">Sichroel Group Development Environment</p>
- </div>
+<div class="status">
+<strong>SYSTEM STATUS</strong><br><br>
+<span id="status">● MEMERIKSA BACKEND...</span>
+<p class="sub">Sichroel AI Production System</p>
+</div>
 
- <h2>COMMAND CENTER</h2>
- <div class="grid">
-  <div class="card"><h3>RAHMAN</h3><p>Research Director</p></div>
-  <div class="card"><h3>BILQIS</h3><p>Lead Scriptwriter</p></div>
-  <div class="card"><h3>YASIN</h3><p>Storyboard Artist</p></div>
-  <div class="card"><h3>FATHUR</h3><p>Art Director</p></div>
-  <div class="card"><h3>SANDI</h3><p>Animation Artist</p></div>
-  <div class="card"><h3>NARA</h3><p>Voice & Audio Specialist</p></div>
-  <div class="card"><h3>KIRO</h3><p>Video Editor & Renderer</p></div>
-  <div class="card"><h3>SORA</h3><p>Quality Control</p></div>
- </div>
+<h2>COMMAND CENTER</h2>
+<div class="grid">
+<div class="card"><h3>RAHMAN</h3><p>Research Director</p></div>
+<div class="card"><h3>BILQIS</h3><p>Lead Scriptwriter</p></div>
+<div class="card"><h3>YASIN</h3><p>Storyboard Artist</p></div>
+<div class="card"><h3>FATHUR</h3><p>Art Director</p></div>
+<div class="card"><h3>SANDI</h3><p>Animation Artist</p></div>
+<div class="card"><h3>NARA</h3><p>Voice & Audio Specialist</p></div>
+<div class="card"><h3>KIRO</h3><p>Video Editor & Renderer</p></div>
+<div class="card"><h3>SORA</h3><p>Quality Control</p></div>
+</div>
 
- <h2>AI PRODUCTION ASSISTANT</h2>
- <div class="card">
-  <p>Gemini AI melalui Cloudflare Worker</p>
-  <iframe
-   src="https://sichroelai.sichroel.workers.dev/"
-   title="Sichroel Gemini Assistant"
-   loading="lazy">
-  </iframe>
-  <button onclick="window.open('https://sichroelai.sichroel.workers.dev/','_blank')">
-   BUKA GEMINI DI HALAMAN BARU
-  </button>
- </div>
+<h2>PRODUCTION STUDIO</h2>
+<div class="card">
+<h3>BUAT VIDEO EDUKASI BARU</h3>
+<p>Masukkan ide video yang ingin diproduksi.</p>
+
+<textarea id="topik" placeholder="Contoh: Buat video tentang sejarah piramida Mesir dan bagaimana proses pembangunannya..."></textarea>
+
+<label for="durasi">Durasi video</label>
+<select id="durasi">
+<option>1 menit</option>
+<option selected>2 menit</option>
+<option>3 menit</option>
+</select>
+
+<button id="mulai" onclick="produksi()">MULAI PRODUKSI</button>
+<div id="pesan"></div>
+</div>
+
+<h2>HASIL PRODUKSI AI</h2>
+<div class="card">
+<h3>HASIL GEMINI</h3>
+<div id="hasil">Belum ada hasil produksi. Masukkan topik untuk memulai.</div>
+</div>
 </main>
+
 <footer>
- SICHROEL GROUP © 2026<br>
- BUILDING THE FUTURE OF AI EDUCATION
+SICHROEL GROUP © 2026<br>
+BUILDING THE FUTURE OF AI EDUCATION
 </footer>
+
+<script>
+const API="https://sichroelai.sichroel.workers.dev";
+
+async function cekBackend(){
+const status=document.getElementById("status");
+try{
+const r=await fetch(API+"/api/health");
+const d=await r.json();
+if(!r.ok || !d.success) throw new Error("Backend tidak merespons");
+status.textContent="● BACKEND ONLINE";
+}catch(e){
+status.textContent="● BACKEND TIDAK TERHUBUNG";
+}
+}
+
+async function produksi(){
+const topik=document.getElementById("topik").value.trim();
+const durasi=document.getElementById("durasi").value;
+const tombol=document.getElementById("mulai");
+const pesan=document.getElementById("pesan");
+const hasil=document.getElementById("hasil");
+
+if(!topik){
+pesan.textContent="Masukkan topik video terlebih dahulu.";
+return;
+}
+
+tombol.disabled=true;
+tombol.textContent="SEDANG MEMPROSES...";
+pesan.textContent="Mengirim perintah ke Gemini...";
+hasil.textContent="Gemini sedang menyusun naskah video. Mohon tunggu.";
+
+try{
+const response=await fetch(API+"/api/chat",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({prompt:topik,duration:durasi})
+});
+
+const data=await response.json();
+
+if(!response.ok || !data.success){
+throw new Error(data.error || "Permintaan gagal");
+}
+
+hasil.textContent=data.result || "Gemini tidak memberikan hasil.";
+pesan.textContent="Produksi naskah berhasil. Model: "+data.model;
+}catch(error){
+hasil.textContent="Belum berhasil menghasilkan naskah.";
+pesan.textContent="Gagal: "+error.message;
+}finally{
+tombol.disabled=false;
+tombol.textContent="MULAI PRODUKSI";
+}
+}
+
+cekBackend();
+</script>
 </body>
 </html>
