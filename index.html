@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SICHROEL GROUP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#edf2ff;font-family:Arial,sans-serif}
+header{padding:24px 20px;background:#111a2c;border-bottom:1px solid #26334c}
+.logo{font-size:23px;font-weight:bold;letter-spacing:2px}
+.sub{color:#91a2c2;font-size:12px;margin-top:7px}
+main{padding:20px;max-width:900px;margin:auto}
+.status{background:#12243a;border:1px solid #245078;padding:17px;border-radius:12px;margin-bottom:20px}
+.status span{color:#4ce0a2;font-weight:bold}
+h2{font-size:18px;margin-top:26px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#121c2e;border:1px solid #273650;border-radius:12px;padding:16px}
+.card h3{font-size:14px;margin:0 0 8px}
+.card p{font-size:12px;color:#9aabc8;margin:0}
+button{background:#3678e8;color:white;border:0;padding:13px 17px;border-radius:8px;font-weight:bold;width:100%;margin-top:12px}
+input,textarea{width:100%;padding:13px;margin-top:10px;background:#0b1424;border:1px solid #34445e;border-radius:8px;color:white}
+textarea{min-height:100px;resize:vertical}
+footer{text-align:center;color:#71809d;padding:30px;font-size:12px}
+@media(max-width:450px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SICHROEL GROUP</div>
+<div class="sub">AI EDUCATIONAL VIDEO PRODUCTION STUDIO</div>
+</header>
+<main>
+<div class="status">
+<strong>STATUS SISTEM</strong><br><br>
+<span>● DASHBOARD AKTIF</span>
+<p class="sub">Fondasi awal sistem berhasil dimuat.</p>
+</div>
+
+<h2>COMMAND CENTER</h2>
+<div class="grid">
+<div class="card"><h3>AI EMPLOYEES</h3><p>Tim AI virtual Sichroel.</p></div>
+<div class="card"><h3>TASK CENTER</h3><p>Pengelolaan tugas produksi.</p></div>
+<div class="card"><h3>PRODUCTION STUDIO</h3><p>Tempat membuat video edukasi.</p></div>
+<div class="card"><h3>ASSET LIBRARY</h3><p>Penyimpanan aset produksi.</p></div>
+<div class="card"><h3>MEETING ROOM</h3><p>Ruang koordinasi tim.</p></div>
+<div class="card"><h3>ACTIVITY LOG</h3><p>Catatan aktivitas sistem.</p></div>
+</div>
+
+<h2>PRODUCTION STUDIO</h2>
+<div class="card">
+<h3>BUAT PROYEK BARU</h3>
+<input id="judul" placeholder="Judul video edukasi">
+<textarea id="topik" placeholder="Masukkan topik atau ide video..."></textarea>
+<button onclick="buatProyek()">BUAT PROYEK</button>
+<p id="hasil" style="margin-top:15px;color:#4ce0a2"></p>
+</div>
+</main>
+<footer>SICHROEL GROUP © 2026<br>BUILDING THE FUTURE OF AI EDUCATION</footer>
+<script>
+function buatProyek(){
+const judul=document.getElementById("judul").value.trim();
+const topik=document.getElementById("topik").value.trim();
+if(!judul||!topik){
+document.getElementById("hasil").textContent="Isi judul dan topik terlebih dahulu.";
+return;
+}
+document.getElementById("hasil").textContent="Proyek berhasil dibuat: "+judul+". Ini masih proyek lokal di halaman.";
+}
+</script>
+</body>
+</html>
