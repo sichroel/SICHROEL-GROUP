@@ -3,143 +3,567 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SICHROEL GROUP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>SICHROEL GROUP | AI Production Studio</title>
 <style>
+:root{
+--bg:#080d18;--panel:#111b2b;--panel2:#172439;
+--line:#263750;--blue:#438bff;--cyan:#52d5e9;
+--text:#edf4ff;--muted:#8c9bb2;--green:#36d69a;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:#edf2ff;font-family:Arial,sans-serif}
-header{padding:22px;background:#111a2c;border-bottom:1px solid #26334c}
-.logo{font-size:22px;font-weight:bold;letter-spacing:2px}
-.sub{font-size:12px;color:#91a2c2;margin-top:7px}
-main{max-width:900px;margin:auto;padding:18px}
-.status,.card{background:#121c2e;border:1px solid #273650;border-radius:12px;padding:16px;margin-bottom:13px}
-.status span{color:#4ce0a2;font-weight:bold}
-h2{font-size:18px;margin:25px 0 13px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.card h3{font-size:14px;margin:0 0 7px}
-.card p{font-size:12px;color:#9aabc8;margin:0}
-input,textarea,select{width:100%;padding:13px;margin-top:10px;background:#0b1424;border:1px solid #34445e;border-radius:8px;color:white;font-size:14px}
-textarea{min-height:125px;resize:vertical}
-button{width:100%;background:#3678e8;color:white;border:0;padding:14px;border-radius:9px;font-weight:bold;margin-top:13px}
-button:disabled{opacity:.5}
-#hasil{white-space:pre-wrap;line-height:1.7;font-size:14px;overflow-wrap:anywhere}
-#pesan{font-size:13px;color:#91a2c2;margin-top:12px}
-footer{text-align:center;color:#71809d;padding:25px;font-size:12px}
-@media(max-width:450px){.grid{grid-template-columns:1fr}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:flex}
+.sidebar{
+width:245px;flex-shrink:0;background:#0c1422;
+border-right:1px solid var(--line);padding:22px 14px;
+}
+.brand{padding:4px 10px 24px}
+.brand h1{font-size:21px;letter-spacing:2px;margin:0}
+.brand p{font-size:10px;color:var(--muted);letter-spacing:2px}
+.nav-label{font-size:10px;color:#687991;margin:20px 10px 8px;letter-spacing:1.5px}
+.nav button{
+width:100%;padding:12px 11px;background:transparent;border:0;
+color:#aab8cc;text-align:left;border-radius:8px;margin:2px 0;
+font-size:13px;display:flex;gap:10px;align-items:center;
+}
+.nav button.active,.nav button:hover{background:#1b2d49;color:white}
+.nav button.active{border-left:3px solid var(--blue)}
+.side-status{margin:25px 5px;padding:12px;background:var(--panel);
+border:1px solid var(--line);border-radius:9px;font-size:11px;color:var(--muted)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px}
+main{flex:1;min-width:0}
+.topbar{
+height:67px;border-bottom:1px solid var(--line);
+display:flex;align-items:center;justify-content:space-between;
+padding:0 25px;background:#0c1422;
+}
+.topbar span{font-size:12px;color:var(--muted)}
+.content{padding:26px;max-width:1250px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+h2{font-size:23px;margin:0 0 7px}
+.subtitle{font-size:13px;color:var(--muted);margin:0 0 24px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{
+background:var(--panel);border:1px solid var(--line);
+border-radius:12px;padding:17px;min-width:0;
+}
+.stat-title{font-size:12px;color:var(--muted)}
+.stat-value{font-size:25px;font-weight:bold;margin:12px 0 5px}
+.stat-note{font-size:11px;color:var(--muted)}
+.section-title{font-size:15px;margin:25px 0 13px}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:15px}
+.action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.action{
+background:var(--panel2);padding:15px;border:1px solid var(--line);
+border-radius:10px;text-align:left;color:white;
+}
+.action b{display:block;font-size:13px;margin:8px 0}
+.action small{font-size:11px;color:var(--muted)}
+.employee-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.employee{background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:11px}
+.avatar{font-size:25px}
+.employee b{display:block;font-size:13px;margin:9px 0 5px}
+.employee small{color:var(--muted);font-size:11px;line-height:1.5}
+.tag{display:inline-block;background:#193a36;color:#65e0b3;padding:5px 8px;border-radius:20px;font-size:10px;margin-top:10px}
+label{display:block;font-size:12px;color:#c3d0e3;margin:15px 0 7px}
+input,textarea,select{
+width:100%;background:#091321;border:1px solid #344761;
+border-radius:8px;color:white;padding:12px;outline:none;
+}
+textarea{min-height:125px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+.btn{
+border:0;border-radius:8px;background:var(--blue);
+color:white;padding:12px 17px;font-weight:bold;font-size:12px;
+}
+.btn.secondary{background:#293b55}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.result{
+white-space:pre-wrap;overflow-wrap:anywhere;
+background:#091321;border:1px solid var(--line);
+border-radius:9px;padding:15px;min-height:90px;
+font-size:13px;line-height:1.7;color:#d7e5f8;
+}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}
+.status{font-size:11px;color:var(--muted);margin-top:10px}
+.pill{font-size:10px;padding:5px 8px;border-radius:20px;background:#26354b;color:#bdcce0}
+.pill.green{background:#15392f;color:#6de5b6}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.preview{
+width:min(100%,270px);aspect-ratio:9/16;margin:15px auto;
+background:radial-gradient(circle at center,#25476a,#101827 75%);
+border-radius:12px;display:flex;flex-direction:column;
+justify-content:center;align-items:center;text-align:center;
+padding:24px;overflow:hidden;
+}
+.preview .headline{font-size:24px;font-weight:bold;line-height:1.2;margin:15px 0}
+.preview .desc{font-size:13px;color:#d1deee;line-height:1.6}
+.preview .visual{font-size:65px;margin:15px}
+.scene-list{display:flex;flex-direction:column;gap:8px}
+.scene-item{padding:12px;background:#0a1423;border:1px solid var(--line);border-radius:8px;font-size:12px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.footer-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:15px}
+@media(max-width:900px){
+.sidebar{width:190px}
+.grid{grid-template-columns:repeat(2,1fr)}
+.employee-grid{grid-template-columns:repeat(2,1fr)}
+.two{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+.app{display:block}
+.sidebar{width:100%;padding:12px;border-right:0;border-bottom:1px solid var(--line)}
+.brand{padding:4px 8px 10px}
+.brand h1{font-size:18px}
+.brand p{margin:5px 0}
+.nav-label,.side-status{display:none}
+.nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:3px}
+.nav button{white-space:nowrap;width:auto;flex-shrink:0;padding:10px}
+.topbar{height:48px;padding:0 15px}
+.content{padding:18px 13px}
+.grid{gap:9px}
+.card{padding:13px}
+.stat-value{font-size:21px}
+.action-grid{grid-template-columns:repeat(2,1fr)}
+.employee-grid{grid-template-columns:repeat(2,1fr)}
+h2{font-size:21px}
+}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">SICHROEL GROUP</div>
-<div class="sub">AI EDUCATIONAL VIDEO PRODUCTION STUDIO</div>
-</header>
+<div class="app">
+
+<aside class="sidebar">
+<div class="brand">
+<h1>SICHROEL GROUP</h1>
+<p>AI VIDEO PRODUCTION</p>
+</div>
+
+<div class="nav">
+<div class="nav-label">MAIN WORKSPACE</div>
+<button class="active" data-page="dashboard">◈ Dashboard</button>
+<button data-page="command">✦ Command Center</button>
+<button data-page="employees">♟ AI Employees</button>
+
+<div class="nav-label">PRODUCTION</div>
+<button data-page="studio">▣ Production Studio</button>
+<button data-page="script">▤ Script & Narasi</button>
+<button data-page="visual">◉ Visual Studio</button>
+<button data-page="editor">✂ Video Editor</button>
+
+<div class="nav-label">MANAGEMENT</div>
+<button data-page="assets">▧ Asset Library</button>
+<button data-page="reports">▥ Reports</button>
+<button data-page="settings">⚙ Settings</button>
+</div>
+
+<div class="side-status">
+<span class="dot"></span> Dashboard aktif
+<br><br>
+SICHROEL SYSTEM v1.0
+</div>
+</aside>
 
 <main>
-<div class="status">
-<strong>SYSTEM STATUS</strong><br><br>
-<span id="status">● MEMERIKSA BACKEND...</span>
-<p class="sub">Sichroel AI Production System</p>
+<div class="topbar">
+<strong id="topTitle">Dashboard</strong>
+<span id="clock">SICHROEL GROUP</span>
 </div>
 
-<h2>COMMAND CENTER</h2>
+<div class="content">
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+<h2>Command Dashboard</h2>
+<p class="subtitle">Selamat datang di pusat kendali produksi SICHROEL GROUP.</p>
+
 <div class="grid">
-<div class="card"><h3>RAHMAN</h3><p>Research Director</p></div>
-<div class="card"><h3>BILQIS</h3><p>Lead Scriptwriter</p></div>
-<div class="card"><h3>YASIN</h3><p>Storyboard Artist</p></div>
-<div class="card"><h3>FATHUR</h3><p>Art Director</p></div>
-<div class="card"><h3>SANDI</h3><p>Animation Artist</p></div>
-<div class="card"><h3>NARA</h3><p>Voice & Audio Specialist</p></div>
-<div class="card"><h3>KIRO</h3><p>Video Editor & Renderer</p></div>
-<div class="card"><h3>SORA</h3><p>Quality Control</p></div>
+<div class="card"><div class="stat-title">AI Employees</div><div class="stat-value">08</div><div class="stat-note">Tim AI terdaftar</div></div>
+<div class="card"><div class="stat-title">Production Projects</div><div class="stat-value" id="projectCount">00</div><div class="stat-note">Proyek lokal</div></div>
+<div class="card"><div class="stat-title">Gemini Connection</div><div class="stat-value" id="apiStatus">...</div><div class="stat-note">Status koneksi backend</div></div>
+<div class="card"><div class="stat-title">Video Export</div><div class="stat-value">--</div><div class="stat-note">Mesin MP4 belum aktif</div></div>
 </div>
 
-<h2>PRODUCTION STUDIO</h2>
+<h3 class="section-title">Quick Access</h3>
+<div class="action-grid">
+<button class="action" data-go="command">✦<b>AI Command</b><small>Berikan perintah ke Gemini</small></button>
+<button class="action" data-go="studio">▣<b>Production Studio</b><small>Mulai proyek video</small></button>
+<button class="action" data-go="employees">♟<b>AI Employees</b><small>Lihat tim produksi</small></button>
+<button class="action" data-go="script">▤<b>Script & Narasi</b><small>Kelola naskah</small></button>
+<button class="action" data-go="visual">◉<b>Visual Studio</b><small>Preview adegan</small></button>
+<button class="action" data-go="reports">▥<b>Reports</b><small>Aktivitas sistem</small></button>
+</div>
+
+<div class="two">
+<div>
+<h3 class="section-title">Production Pipeline</h3>
 <div class="card">
-<h3>BUAT VIDEO EDUKASI BARU</h3>
-<p>Masukkan ide video yang ingin diproduksi.</p>
+<div class="row"><span class="muted">01 — Research</span><span class="pill">Belum berjalan</span></div><hr>
+<div class="row"><span class="muted">02 — Script</span><span class="pill">Belum berjalan</span></div><hr>
+<div class="row"><span class="muted">03 — Voice & Audio</span><span class="pill">Belum berjalan</span></div><hr>
+<div class="row"><span class="muted">04 — Visual & Animation</span><span class="pill">Belum berjalan</span></div><hr>
+<div class="row"><span class="muted">05 — Editing & Render</span><span class="pill">Belum berjalan</span></div>
+</div>
+</div>
+<div>
+<h3 class="section-title">System Activity</h3>
+<div class="card">
+<p class="muted" id="activity">Sistem dashboard berhasil dimuat.</p>
+<p class="muted">Koneksi Gemini akan diperiksa secara otomatis.</p>
+</div>
+</div>
+</div>
+</section>
 
-<textarea id="topik" placeholder="Contoh: Buat video tentang sejarah piramida Mesir dan bagaimana proses pembangunannya..."></textarea>
-
-<label for="durasi">Durasi video</label>
-<select id="durasi">
-<option>1 menit</option>
-<option selected>2 menit</option>
-<option>3 menit</option>
+<!-- COMMAND CENTER -->
+<section class="page" id="command">
+<h2>AI Command Center</h2>
+<p class="subtitle">Berikan instruksi kepada kecerdasan AI SICHROEL melalui Gemini.</p>
+<div class="card">
+<label>Perintah Produksi</label>
+<textarea id="commandInput" placeholder="Contoh: Buatkan konsep video edukasi tentang rahasia lubang kecil di jendela pesawat..."></textarea>
+<label>Durasi Video</label>
+<select id="commandDuration">
+<option value="60">1 Menit</option>
+<option value="120" selected>2 Menit</option>
+<option value="180">3 Menit</option>
 </select>
-
-<button id="mulai" onclick="produksi()">MULAI PRODUKSI</button>
-<div id="pesan"></div>
+<div style="margin-top:15px">
+<button class="btn" id="sendCommand">KIRIM PERINTAH KE GEMINI</button>
 </div>
+<div class="status" id="commandStatus">Menunggu perintah.</div>
+</div>
+<h3 class="section-title">AI Response</h3>
+<div class="result" id="commandResult">Hasil dari Gemini akan muncul di sini.</div>
+</section>
 
-<h2>HASIL PRODUKSI AI</h2>
+<!-- EMPLOYEES -->
+<section class="page" id="employees">
+<h2>AI Employees</h2>
+<p class="subtitle">Delapan peran virtual dalam sistem produksi SICHROEL GROUP.</p>
+<div class="employee-grid">
+<div class="employee"><div class="avatar">🔎</div><b>01. Rahman</b><small>Research Director<br>Riset dan pemeriksaan fakta.</small><span class="tag">ROLE DEFINED</span></div>
+<div class="employee"><div class="avatar">✍️</div><b>02. Bilqis</b><small>Lead Scriptwriter<br>Penulisan naskah video.</small><span class="tag">ROLE DEFINED</span></div>
+<div class="employee"><div class="avatar">🎬</div><b>03. Yasin</b><small>Storyboard Artist<br>Perencanaan adegan.</small><span class="tag">ROLE DEFINED</span></div>
+<div class="employee"><div class="avatar">🎨</div><b>04. Fathur</b><small>Art Director<br>Konsep visual dan gaya.</small><span class="tag">ROLE DEFINED</span></div>
+<div class="employee"><div class="avatar">✨</div><b>05. Sandi</b><small>Animation Artist<br>Animasi dan motion graphics.</small><span class="tag">ROLE DEFINED</span></div>
+<div class="employee"><div class="avatar">🎙️</div><b>06. Nara</b><small>Voice & Audio Specialist<br>Narasi dan audio.</small><span class="tag">ROLE DEFINED</span></div>
+<div class="employee"><div class="avatar">✂️</div><b>07. Kiro</b><small>Video Editor & Renderer<br>Editing dan render.</small><span class="tag">ROLE DEFINED</span></div>
+<div class="employee"><div class="avatar">🛡️</div><b>08. Sora</b><small>Quality Control<br>Pemeriksaan hasil produksi.</small><span class="tag">ROLE DEFINED</span></div>
+</div>
+<p class="footer-note">Catatan: saat ini delapan nama tersebut merupakan definisi peran AI. Otomatisasi dan koordinasi antartugas akan dibangun bertahap.</p>
+</section>
+
+<!-- PRODUCTION STUDIO -->
+<section class="page" id="studio">
+<h2>Production Studio</h2>
+<p class="subtitle">Pusat pembuatan proyek video edukasi.</p>
 <div class="card">
-<h3>HASIL GEMINI</h3>
-<div id="hasil">Belum ada hasil produksi. Masukkan topik untuk memulai.</div>
+<label>Nama Proyek</label>
+<input id="projectName" placeholder="Contoh: Rahasia Jendela Pesawat">
+<label>Topik Video</label>
+<textarea id="projectTopic" placeholder="Tuliskan topik dan ide video yang ingin diproduksi..."></textarea>
+<label>Durasi Target</label>
+<select id="projectDuration">
+<option value="60">1 Menit</option>
+<option value="120" selected>2 Menit</option>
+<option value="180">3 Menit</option>
+</select>
+<button class="btn" id="createProject" style="margin-top:15px">BUAT PROYEK & SUSUN NASKAH</button>
+<div class="status" id="projectStatus">Proyek akan diproses menggunakan Gemini.</div>
+</div>
+<h3 class="section-title">Production Result</h3>
+<div class="result" id="studioResult">Hasil produksi akan muncul di sini.</div>
+</section>
+
+<!-- SCRIPT -->
+<section class="page" id="script">
+<h2>Script & Narasi</h2>
+<p class="subtitle">Ruang kerja naskah video SICHROEL.</p>
+<div class="card">
+<label>Judul Video</label>
+<input id="scriptTitle" placeholder="Judul video">
+<label>Naskah</label>
+<textarea id="scriptText" style="min-height:230px" placeholder="Naskah hasil produksi akan muncul di sini. Lu juga bisa mengeditnya."></textarea>
+<button class="btn secondary" id="copyScript" style="margin-top:12px">SALIN NASKAH</button>
+<p class="footer-note">Naskah ini belum otomatis menjadi audio. Integrasi text-to-speech akan dibuat pada tahap berikutnya.</p>
+</div>
+</section>
+
+<!-- VISUAL -->
+<section class="page" id="visual">
+<h2>Visual Studio</h2>
+<p class="subtitle">Preview visual adegan dari naskah video.</p>
+<div class="two">
+<div class="card">
+<label>Judul Adegan</label>
+<input id="visualTitle" value="HAL KECIL, RAHASIA BESAR">
+<label>Deskripsi Adegan</label>
+<textarea id="visualDesc">Mengungkap rahasia di balik hal sederhana yang sering kita temui.</textarea>
+<label>Ikon Visual</label>
+<select id="visualIcon">
+<option value="✈️">Pesawat</option>
+<option value="🔬">Sains</option>
+<option value="💡">Ide</option>
+<option value="🌍">Dunia</option>
+<option value="⚙️">Teknologi</option>
+</select>
+<button class="btn" id="updateVisual" style="margin-top:12px">PERBARUI PREVIEW</button>
+</div>
+<div class="card">
+<div class="muted">VERTICAL VIDEO PREVIEW · 9:16</div>
+<div class="preview">
+<div style="font-size:10px;letter-spacing:3px;color:#69d5ff">SICHROEL ORIGINAL</div>
+<div class="visual" id="previewIcon">✈️</div>
+<div class="headline" id="previewTitle">HAL KECIL, RAHASIA BESAR</div>
+<div class="desc" id="previewDesc">Mengungkap rahasia di balik hal sederhana.</div>
+</div>
+</div>
+</div>
+<p class="footer-note">Visual Studio ini merupakan preview ilustrasi sederhana. Mesin animasi kompleks dan render video belum terintegrasi.</p>
+</section>
+
+<!-- EDITOR -->
+<section class="page" id="editor">
+<h2>Video Editor</h2>
+<p class="subtitle">Area pengembangan editing dan rendering video.</p>
+<div class="card">
+<div class="row"><b>Video Editing Engine</b><span class="pill">Belum aktif</span></div>
+<p class="muted">Modul ini nantinya akan menggabungkan visual, narasi, musik, subtitle, transisi, dan timeline menjadi satu video.</p>
+<hr>
+<div class="row"><span class="muted">Timeline</span><span class="pill">Dalam pengembangan</span></div>
+<div class="row" style="margin-top:12px"><span class="muted">Audio Mixing</span><span class="pill">Dalam pengembangan</span></div>
+<div class="row" style="margin-top:12px"><span class="muted">MP4 Renderer</span><span class="pill">Belum tersedia</span></div>
+</div>
+</section>
+
+<!-- ASSETS -->
+<section class="page" id="assets">
+<h2>Asset Library</h2>
+<p class="subtitle">Tempat pengelolaan aset proyek SICHROEL.</p>
+<div class="card">
+<p class="muted">Belum ada aset tersimpan. Modul ini akan dikembangkan untuk menyimpan gambar, audio, video, dan hasil produksi.</p>
+</div>
+</section>
+
+<!-- REPORTS -->
+<section class="page" id="reports">
+<h2>Reports & Activity</h2>
+<p class="subtitle">Informasi aktivitas aplikasi.</p>
+<div class="card">
+<div class="row"><b>Dashboard</b><span class="pill green">Loaded</span></div>
+<hr>
+<div class="row"><span class="muted">Gemini Backend</span><span class="pill" id="reportApi">Checking</span></div>
+<hr>
+<div class="row"><span class="muted">Local Projects</span><b id="reportProjects">0</b></div>
+<hr>
+<div class="row"><span class="muted">Video Export</span><span class="pill">Belum aktif</span></div>
+</div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+<h2>System Settings</h2>
+<p class="subtitle">Pengaturan koneksi dan informasi aplikasi.</p>
+<div class="card">
+<label>Backend API Endpoint</label>
+<input id="apiEndpoint" value="https://sichroelai.sichroel.workers.dev">
+<p class="footer-note">Alamat backend Cloudflare Worker. Jangan masukkan API key Gemini ke halaman ini.</p>
+<button class="btn" id="saveSettings" style="margin-top:12px">SIMPAN PENGATURAN</button>
+<button class="btn secondary" id="testConnection" style="margin:12px 0 0 5px">TES KONEKSI</button>
+<div class="status" id="settingsStatus">Menunggu pengaturan.</div>
+</div>
+</section>
+
 </div>
 </main>
-
-<footer>
-SICHROEL GROUP © 2026<br>
-BUILDING THE FUTURE OF AI EDUCATION
-</footer>
+</div>
 
 <script>
-const API="https://sichroelai.sichroel.workers.dev";
+(function(){
+"use strict";
 
-async function cekBackend(){
-const status=document.getElementById("status");
-try{
-const r=await fetch(API+"/api/health");
-const d=await r.json();
-if(!r.ok || !d.success) throw new Error("Backend tidak merespons");
-status.textContent="● BACKEND ONLINE";
-}catch(e){
-status.textContent="● BACKEND TIDAK TERHUBUNG";
+const $=id=>document.getElementById(id);
+const DEFAULT_API="https://sichroelai.sichroel.workers.dev";
+let API=DEFAULT_API;
+let projects=0;
+
+const titles={
+dashboard:"Dashboard",
+command:"Command Center",
+employees:"AI Employees",
+studio:"Production Studio",
+script:"Script & Narasi",
+visual:"Visual Studio",
+editor:"Video Editor",
+assets:"Asset Library",
+reports:"Reports",
+settings:"Settings"
+};
+
+function navigate(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const target=$(page);
+ if(target)target.classList.add("active");
+ $("topTitle").textContent=titles[page]||"SICHROEL GROUP";
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-}
 
-async function produksi(){
-const topik=document.getElementById("topik").value.trim();
-const durasi=document.getElementById("durasi").value;
-const tombol=document.getElementById("mulai");
-const pesan=document.getElementById("pesan");
-const hasil=document.getElementById("hasil");
-
-if(!topik){
-pesan.textContent="Masukkan topik video terlebih dahulu.";
-return;
-}
-
-tombol.disabled=true;
-tombol.textContent="SEDANG MEMPROSES...";
-pesan.textContent="Mengirim perintah ke Gemini...";
-hasil.textContent="Gemini sedang menyusun naskah video. Mohon tunggu.";
-
-try{
-const response=await fetch(API+"/api/chat",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({prompt:topik,duration:durasi})
+document.querySelectorAll("[data-page]").forEach(b=>{
+ b.addEventListener("click",()=>navigate(b.dataset.page));
+});
+document.querySelectorAll("[data-go]").forEach(b=>{
+ b.addEventListener("click",()=>navigate(b.dataset.go));
 });
 
-const data=await response.json();
-
-if(!response.ok || !data.success){
-throw new Error(data.error || "Permintaan gagal");
+function activity(message){
+ $("activity").textContent=message;
 }
 
-hasil.textContent=data.result || "Gemini tidak memberikan hasil.";
-pesan.textContent="Produksi naskah berhasil. Model: "+data.model;
-}catch(error){
-hasil.textContent="Belum berhasil menghasilkan naskah.";
-pesan.textContent="Gagal: "+error.message;
-}finally{
-tombol.disabled=false;
-tombol.textContent="MULAI PRODUKSI";
-}
+function setApiStatus(online){
+ $("apiStatus").textContent=online?"ON":"OFF";
+ $("apiStatus").style.color=online?"#36d69a":"#ff8585";
+ $("reportApi").textContent=online?"Online":"Offline";
+ $("reportApi").className="pill "+(online?"green":"");
 }
 
-cekBackend();
+async function checkHealth(){
+ try{
+  const response=await fetch(API+"/api/health");
+  if(!response.ok)throw new Error("Backend tidak merespons");
+  const data=await response.json();
+  if(data.success===false)throw new Error("Backend belum siap");
+  setApiStatus(true);
+  activity("Cloudflare Worker berhasil dihubungi.");
+  return true;
+ }catch(error){
+  setApiStatus(false);
+  activity("Koneksi backend belum tersedia. Periksa jaringan atau Worker.");
+  return false;
+ }
+}
+
+async function askGemini(prompt,duration){
+ const response=await fetch(API+"/api/chat",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({prompt:prompt,duration:duration})
+ });
+ const data=await response.json();
+ if(!response.ok)throw new Error(data.error||data.message||"Permintaan gagal.");
+ if(data.error)throw new Error(data.error);
+ return data;
+}
+
+function getText(data){
+ if(typeof data==="string")return data;
+ return data.reply||data.text||data.response||data.result||
+ JSON.stringify(data,null,2);
+}
+
+$("sendCommand").addEventListener("click",async()=>{
+ const prompt=$("commandInput").value.trim();
+ if(!prompt){$("commandStatus").textContent="Isi perintah terlebih dahulu.";return;}
+ const button=$("sendCommand");
+ button.disabled=true;
+ button.textContent="SEDANG MEMPROSES...";
+ $("commandStatus").textContent="Menghubungi Gemini...";
+ $("commandResult").textContent="AI sedang memproses perintah lu.";
+ try{
+  const data=await askGemini(prompt,$("commandDuration").value);
+  $("commandResult").textContent=getText(data);
+  $("commandStatus").textContent="Respons Gemini berhasil diterima.";
+  activity("Perintah AI berhasil diproses.");
+ }catch(error){
+  $("commandResult").textContent="Terjadi kesalahan: "+error.message;
+  $("commandStatus").textContent="Permintaan belum berhasil.";
+ }finally{
+  button.disabled=false;
+  button.textContent="KIRIM PERINTAH KE GEMINI";
+ }
+});
+
+$("createProject").addEventListener("click",async()=>{
+ const topic=$("projectTopic").value.trim();
+ const name=$("projectName").value.trim()||topic;
+ if(!topic){$("projectStatus").textContent="Isi topik proyek terlebih dahulu.";return;}
+ const button=$("createProject");
+ button.disabled=true;
+ button.textContent="MEMBUAT NASKAH...";
+ $("projectStatus").textContent="Gemini sedang menyusun naskah.";
+ $("studioResult").textContent="Memproses...";
+ try{
+  const duration=$("projectDuration").value;
+  const prompt="Bertindak sebagai tim produksi video edukasi SICHROEL GROUP. Buat naskah video berbahasa Indonesia dengan topik: "+topic+". Durasi target "+duration+" detik. Buat pembuka yang menarik, penjelasan faktual, susunan adegan, arahan visual, dan penutup. Hindari klaim yang tidak terverifikasi. Formatkan dengan judul dan bagian yang jelas.";
+  const data=await askGemini(prompt,duration);
+  const result=getText(data);
+  $("studioResult").textContent=result;
+  $("scriptTitle").value=name;
+  $("scriptText").value=result;
+  projects++;
+  $("projectCount").textContent=String(projects).padStart(2,"0");
+  $("reportProjects").textContent=projects;
+  $("projectStatus").textContent="Naskah berhasil diterima. Silakan periksa hasilnya.";
+  activity("Proyek baru: "+name);
+ }catch(error){
+  $("studioResult").textContent="Terjadi kesalahan: "+error.message;
+  $("projectStatus").textContent="Pembuatan naskah gagal.";
+ }finally{
+  button.disabled=false;
+  button.textContent="BUAT PROYEK & SUSUN NASKAH";
+ }
+});
+
+$("copyScript").addEventListener("click",async()=>{
+ const text=$("scriptText").value;
+ if(!text){return;}
+ try{
+  await navigator.clipboard.writeText(text);
+  $("copyScript").textContent="BERHASIL DISALIN";
+ }catch(e){
+  $("scriptText").select();
+  $("copyScript").textContent="PILIH TEKS UNTUK DISALIN";
+ }
+});
+
+$("updateVisual").addEventListener("click",()=>{
+ $("previewIcon").textContent=$("visualIcon").value;
+ $("previewTitle").textContent=$("visualTitle").value||"SICHROEL";
+ $("previewDesc").textContent=$("visualDesc").value;
+});
+
+$("saveSettings").addEventListener("click",()=>{
+ const value=$("apiEndpoint").value.trim().replace(/\/+$/,"");
+ if(!value.startsWith("https://")){
+  $("settingsStatus").textContent="Gunakan alamat HTTPS yang valid.";
+  return;
+ }
+ API=value;
+ $("settingsStatus").textContent="Alamat backend diperbarui.";
+ checkHealth();
+});
+
+$("testConnection").addEventListener("click",async()=>{
+ $("settingsStatus").textContent="Sedang menguji koneksi...";
+ const ok=await checkHealth();
+ $("settingsStatus").textContent=ok?"Koneksi backend berhasil.":"Koneksi gagal. Periksa alamat Worker.";
+});
+
+function updateClock(){
+ $("clock").textContent=new Date().toLocaleString("id-ID",{
+  dateStyle:"medium",timeStyle:"short"
+ });
+}
+updateClock();
+setInterval(updateClock,30000);
+checkHealth();
+
+})();
 </script>
 </body>
 </html>
