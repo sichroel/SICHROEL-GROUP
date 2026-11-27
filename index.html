@@ -1,10 +1,108 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SICHROEL GROUP — One</title><style>
-*{box-sizing:border-box}body{margin:0;background:#0c1018;color:#e8edf5;font:15px system-ui,-apple-system,Segoe UI,sans-serif}button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:700;background:#a8f0c4;color:#102117}button:disabled{opacity:.5;cursor:default}textarea,input{font:inherit;color:inherit;background:#111a27;border:1px solid #273549;border-radius:12px;padding:14px;width:100%;outline:none}textarea{min-height:130px;resize:vertical}.shell{max-width:1200px;margin:auto;padding:22px}.head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.brand{font-weight:900;font-size:22px;letter-spacing:1px}.sub{color:#95a4b8;font-size:12px}.online{color:#a8f0c4;font-size:13px}.card{background:#131a26;border:1px solid #253144;border-radius:18px;padding:18px;margin-bottom:16px}.h{font-weight:800;font-size:17px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.team{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.person{background:#182233;border:1px solid #273549;border-radius:14px;padding:12px;text-align:center;min-height:116px}.avatar{font-size:30px;margin:4px 0}.name{font-weight:750}.role{font-size:11px;color:#9cabc0;margin-top:3px}.status{font-size:11px;margin-top:9px;color:#a8f0c4}.busy .avatar{animation:bob 1.2s ease-in-out infinite}.busy:nth-child(2n) .avatar{animation-delay:.25s}@keyframes bob{50%{transform:translateY(-5px)}}.chat{display:flex;flex-direction:column;gap:9px;max-height:340px;overflow:auto}.msg{background:#182233;border-radius:12px;padding:11px}.msg b{font-size:12px;color:#a8f0c4}.msg div{margin-top:4px;line-height:1.45}.progress{height:9px;background:#273549;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:#a8f0c4;transition:width .5s}.pill{display:inline-block;background:#1e2c3c;color:#a8f0c4;border-radius:100px;padding:6px 10px;font-size:12px}.result{white-space:pre-wrap;line-height:1.55;color:#d7e0ed}.empty{color:#91a0b5;text-align:center;padding:28px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}footer{color:#78889e;font-size:12px;padding:8px 4px} @media(max-width:760px){.grid{grid-template-columns:1fr}.team{grid-template-columns:repeat(2,1fr)}.shell{padding:14px}.two{grid-template-columns:1fr}.head{align-items:flex-start;flex-direction:column}}
-</style></head><body><div class="shell"><header class="head"><div><div class="brand">SICHROEL <span style="color:#a8f0c4">GROUP</span></div><div class="sub">AUTONOMOUS AI VIDEO WORKROOM</div></div><div class="online">● SYSTEM ONLINE</div></header>
-<div class="card"><h2 class="h">Command Center</h2><textarea id="task" placeholder="Tulis tugas video yang ingin dibuat…\nContoh: Buat video edukasi 90 detik tentang alasan jendela pesawat punya lubang kecil, gaya cinematic natural."></textarea><div class="two" style="margin-top:12px"><input id="duration" placeholder="Durasi video (contoh: 90 detik)" value="90 detik"><input id="endpoint" placeholder="Worker URL" value="https://sichroelai.sichroel.workers.dev"></div><button id="send" style="margin-top:12px;width:100%">Kirim Tugas ke Tim</button><div id="err" style="color:#ffb7b7;margin-top:10px"></div></div>
-<div class="grid"><div><div class="card"><h2 class="h">🏢 Virtual Office · 8 AI Employees</h2><div class="team" id="team"></div></div><div class="card"><h2 class="h">💬 Team Discussion</h2><div class="chat" id="chat"><div class="empty">Belum ada diskusi. Kirim tugas untuk memulai.</div></div></div></div><div><div class="card"><h2 class="h">Production Status</h2><div id="stage">Menunggu tugas.</div><div class="progress"><div class="bar" id="bar"></div></div><div id="pct" class="sub">0%</div></div><div class="card"><h2 class="h">🎬 Production Output</h2><div id="output" class="empty">Hasil produksi akan ditampilkan di sini.</div></div></div></div><footer>SICHROEL GROUP · BEHIND THE ORDINARY · Hal kecil, rahasia besar.</footer></div>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>SICHROEL GROUP — AI Production Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111827;--panel2:#0d1422;--line:#263248;--muted:#93a1b7;--text:#eef4ff;--blue:#6ea8ff;--cyan:#68e0d0;--green:#70d6a1;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#172544 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1250px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#5d8eff,#69dfd0);display:grid;place-items:center;color:#08111f;font-weight:900;font-size:19px;box-shadow:0 8px 30px #4f8cff33}.brand h1{font-size:18px;letter-spacing:2px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.panel{background:linear-gradient(180deg,#131d2e,#0e1523);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 35px #0002}.panel h2{font-size:15px;letter-spacing:.5px;margin:0 0 5px}.sub{color:var(--muted);font-size:12px;margin:0 0 15px}.command textarea{width:100%;min-height:108px;resize:vertical;background:#080f1c;border:1px solid #30415d;border-radius:12px;padding:13px;color:var(--text);outline:none}.command textarea:focus,.urlinput:focus{border-color:var(--blue)}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.primary{border:0;border-radius:11px;padding:11px 17px;background:linear-gradient(135deg,#6695ff,#5ed9ce);color:#07111f;font-weight:800}.primary:disabled{opacity:.55;cursor:wait}.secondary{background:#18243a;border:1px solid var(--line);color:var(--text);padding:10px 13px;border-radius:10px}.hint{font-size:11px;color:var(--muted)}.office{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.employee{background:#0a1220;border:1px solid #25344b;border-radius:13px;padding:12px;min-height:110px;position:relative;overflow:hidden}.employee:before{content:"";position:absolute;width:55px;height:55px;border-radius:50%;background:#6ea8ff12;right:-15px;top:-15px}.avatar{width:30px;height:30px;border-radius:10px;background:#1c3150;display:grid;place-items:center;font-weight:800;color:#8dc1ff;font-size:12px;margin-bottom:8px}.employee b{display:block;font-size:12px;letter-spacing:.7px}.role{font-size:10px;color:var(--muted);min-height:30px}.status{font-size:10px;color:var(--muted);margin-top:7px}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#68758a;margin-right:5px}.dot.done{background:var(--green);box-shadow:0 0 8px #70d6a1}.dot.busy{background:#f4c56b;box-shadow:0 0 8px #f4c56b}.discussion{display:flex;flex-direction:column;gap:10px;max-height:360px;overflow:auto}.msg{border-left:2px solid #5b8de4;padding:7px 10px;background:#0b1422;border-radius:0 9px 9px 0}.msg b{font-size:11px;color:#9bc1ff}.msg p{margin:3px 0 0;font-size:12px;color:#d4deed}.resultbox{border:1px dashed #34435b;border-radius:13px;padding:18px;text-align:center;color:var(--muted);min-height:125px;display:grid;place-items:center}.resultbox strong{color:var(--text)}.resultmeta{font-size:12px;color:var(--muted);margin-top:8px}.urlrow{display:flex;gap:8px;margin-top:12px}.urlinput{min-width:0;flex:1;background:#080f1c;border:1px solid #30415d;border-radius:9px;padding:9px 11px;color:var(--text);font-size:12px}.error{color:var(--red);font-size:12px;margin-top:10px;white-space:pre-wrap}.success{color:var(--green)}.section{margin-top:16px}.footer{text-align:center;color:#68758a;font-size:11px;padding:22px 0 8px}.tag{display:inline-block;background:#1c2a42;border-radius:6px;padding:3px 7px;font-size:10px;color:#a9c7f5}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.office{grid-template-columns:repeat(2,1fr)}.wrap{padding:14px}.top{align-items:flex-start}.pill{max-width:140px;text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">S</div><div><h1>SICHROEL GROUP</h1><p>SMALL DETAILS, EXTRAORDINARY STORIES.</p></div></div>
+    <span class="pill" id="connection">BACKEND BELUM DITES</span>
+  </header>
+
+  <div class="grid">
+    <section class="panel command">
+      <h2>COMMAND CENTER</h2><p class="sub">Berikan satu instruksi untuk memulai perencanaan produksi.</p>
+      <textarea id="task" placeholder="Contoh: Buat video animasi edukasi 2 menit tentang mengapa jendela pesawat memiliki lubang kecil."></textarea>
+      <div class="actions"><button class="primary" id="start">▶ MULAI PRODUKSI</button><button class="secondary" id="sample">Isi contoh</button><span class="hint" id="working">Menunggu instruksi pemilik.</span></div>
+      <div class="error" id="error"></div>
+      <div class="urlrow"><input class="urlinput" id="workerUrl" placeholder="URL Cloudflare Worker (https://...workers.dev)"><button class="secondary" id="saveUrl">Simpan URL</button></div>
+      <p class="hint">URL Worker disimpan di browser ini. API key Gemini tetap disimpan sebagai Secret di Cloudflare.</p>
+    </section>
+
+    <section class="panel">
+      <h2>PRODUCTION RESULT</h2><p class="sub">Hasil yang benar-benar dikembalikan oleh backend.</p>
+      <div class="resultbox" id="result"><div><strong>Belum ada hasil produksi</strong><br><span class="hint">Video akan muncul di sini setelah mesin rendering terhubung.</span></div></div>
+      <div class="resultmeta" id="resultMeta">Status: menunggu tugas</div>
+    </section>
+  </div>
+
+  <section class="panel section">
+    <h2>VIRTUAL OFFICE <span class="tag">8 AI ROLES</span></h2>
+    <p class="sub">Status berubah berdasarkan hasil orkestrasi yang diterima dari backend, bukan animasi aktivitas acak.</p>
+    <div class="office" id="office"></div>
+  </section>
+
+  <div class="grid section">
+    <section class="panel"><h2>TEAM DISCUSSION</h2><p class="sub">Catatan kerja yang dihasilkan dari rencana tugas backend.</p><div class="discussion" id="discussion"><div class="hint">Belum ada catatan pekerjaan.</div></div></section>
+    <section class="panel"><h2>PRODUCTION BRIEF</h2><p class="sub">Ringkasan hasil perencanaan dari Gemini.</p><div id="brief" class="hint">Belum ada brief.</div></section>
+  </div>
+  <div class="footer">SICHROEL GROUP · DEVELOPMENT BUILD 0.1 · PLANNING CONNECTOR</div>
+</div>
 <script>
-const staff=[['🧑‍🔬','Rahman','Research Director'],['✍️','Bilqis','Lead Scriptwriter'],['🗺️','Yasin','Storyboard Artist'],['🎨','Fathur','Art Director'],['🎞️','Sandi','Animation Artist'],['🎙️','Nara','Voice & Audio'],['🎬','Kiro','Video Editor'],['🔎','Sora','Quality Control']];let statuses=staff.map(()=> 'Standby');const team=document.getElementById('team');function drawTeam(){team.innerHTML=staff.map((s,i)=>`<div class="person ${statuses[i]==='Bekerja'?'busy':''}"><div class="avatar">${s[0]}</div><div class="name">${s[1]}</div><div class="role">${s[2]}</div><div class="status">${statuses[i]}</div></div>`).join('')}drawTeam();
-const chat=document.getElementById('chat');function message(n,t){if(chat.querySelector('.empty'))chat.innerHTML='';let m=document.createElement('div');m.className='msg';let b=document.createElement('b');b.textContent=n;let d=document.createElement('div');d.textContent=t;m.append(b,d);chat.appendChild(m);chat.scrollTop=chat.scrollHeight}function setStage(s,p){document.getElementById('stage').textContent=s;document.getElementById('bar').style.width=p+'%';document.getElementById('pct').textContent=p+'%'}
-document.getElementById('send').onclick=async()=>{let task=document.getElementById('task').value.trim(),dur=document.getElementById('duration').value.trim()||'60 detik',endpoint=document.getElementById('endpoint').value.trim().replace(/\/$/,'');if(!task){document.getElementById('err').textContent='Tulis tugas produksi dulu.';return}let btn=document.getElementById('send');btn.disabled=true;document.getElementById('err').textContent='';chat.innerHTML='';document.getElementById('output').innerHTML='<div class="empty">Gemini menyusun storyboard…</div>';statuses=staff.map(()=> 'Standby');drawTeam();try{let res=await fetch(endpoint+'/api/production',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:task,duration:dur})});let data=await res.json();if(!res.ok||data.error)throw new Error(data.error||'Worker HTTP '+res.status);(data.discussion||[]).forEach(x=>message(x.name||'Tim',x.message||''));let scenes=data.storyboard||[];let out=document.getElementById('output');out.className='result';out.innerHTML='';let h=document.createElement('h3');h.textContent='Storyboard berhasil dibuat';out.append(h);let p=document.createElement('p');p.textContent='Renderer sedang membuat animasi MP4 dari adegan coding. Jangan tutup halaman dulu.';out.append(p);let jobId=data.jobId;if(!jobId)throw new Error('Renderer tidak mengembalikan ID pekerjaan');let pct=0;for(let tries=0;tries<180;tries++){statuses=staff.map((_,i)=>i===4||i===6?'Bekerja':i<4?'Selesai':'Menunggu');drawTeam();setStage('Merender animasi MP4…',Math.min(95,pct));let jr=await fetch(endpoint+'/api/jobs/'+encodeURIComponent(jobId));let j=await jr.json();if(!jr.ok||j.error)throw new Error(j.error||'Gagal membaca status render');pct=j.progress||pct;if(j.status==='completed'){setStage('Video MP4 selesai',100);statuses=staff.map(()=> 'Selesai');drawTeam();out.innerHTML='';let done=document.createElement('h3');done.textContent='🎬 Video SICHROEL selesai';out.append(done);let video=document.createElement('video');video.controls=true;video.playsInline=true;video.src=j.videoUrl;video.style.width='100%';video.style.borderRadius='14px';out.append(video);let a=document.createElement('a');a.href=j.videoUrl;a.download='sichroel-video.mp4';a.textContent='Unduh video MP4';a.style.display='inline-block';a.style.marginTop='14px';a.style.color='#a8f0c4';out.append(a);message('Kiro · Editor','Render MP4 selesai dan siap ditonton.');message('Sora · QC','File video berhasil dibuat.');return}if(j.status==='failed')throw new Error(j.error||'Render gagal');await new Promise(r=>setTimeout(r,5000));}throw new Error('Render masih berjalan lebih lama dari batas tunggu halaman. Coba cek kembali nanti.')}catch(e){document.getElementById('err').textContent='Gagal: '+e.message;setStage('Produksi terhenti',0);message('Sistem',e.message)}finally{btn.disabled=false}};
-</script></body></html>
+const agents=[
+ ["RAHMAN","Research Director","R","search"],
+ ["BILQIS","Lead Scriptwriter","B","pen"],
+ ["YASIN","Storyboard Artist","Y","layers"],
+ ["FATHUR","Art Director","F","palette"],
+ ["SANDI","Animation Artist","S","clapper"],
+ ["NARA","Voice & Audio Specialist","N","audio"],
+ ["KIRO","Video Editor & Renderer","K","film"],
+ ["SORA","Quality Control","S","shield"]
+];
+const office=document.getElementById("office");
+function drawAgents(states={}){office.innerHTML=agents.map(([name,role,initial])=>{const s=states[name]||"Menunggu";const done=/siap|selesai|completed|ready/i.test(s);const busy=/proses|working|mengerjakan/i.test(s);return `<div class="employee"><div class="avatar">${initial}</div><b>${name}</b><div class="role">${role}</div><div class="status"><i class="dot ${done?"done":busy?"busy":""}"></i>${escapeHtml(s)}</div></div>`}).join("")}
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+drawAgents();
+const urlInput=document.getElementById("workerUrl");
+urlInput.value=localStorage.getItem("sichroel_worker_url")||"";
+document.getElementById("saveUrl").onclick=()=>{const v=urlInput.value.trim().replace(/\/+$/,"");localStorage.setItem("sichroel_worker_url",v);urlInput.value=v;document.getElementById("connection").textContent=v?"URL TERSIMPAN":"URL BELUM DIISI"};
+document.getElementById("sample").onclick=()=>document.getElementById("task").value="Buat video animasi edukasi berdurasi 2 menit tentang mengapa jendela pesawat memiliki lubang kecil. Gunakan narasi bahasa Indonesia, gaya cinematic educational animation, format vertikal 9:16.";
+document.getElementById("start").onclick=runProduction;
+async function runProduction(){
+ const task=document.getElementById("task").value.trim(),url=urlInput.value.trim().replace(/\/+$/,"");
+ const error=document.getElementById("error"),btn=document.getElementById("start");
+ error.textContent="";
+ if(!task){error.textContent="Tulis instruksi produksi terlebih dahulu.";return}
+ if(!url){error.textContent="Masukkan URL Cloudflare Worker, lalu tekan Simpan URL.";return}
+ btn.disabled=true;btn.textContent="MEMPROSES...";document.getElementById("working").textContent="Menghubungi backend...";
+ document.getElementById("connection").textContent="MENGHUBUNGI BACKEND";
+ drawAgents(Object.fromEntries(agents.map(a=>[a[0],"Menunggu backend"])));
+ document.getElementById("discussion").innerHTML='<div class="hint">Mengirim instruksi ke AI Orchestrator...</div>';
+ try{
+  const res=await fetch(url+"/api/produce",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task})});
+  const data=await res.json().catch(()=>({error:"Respons backend bukan JSON."}));
+  if(!res.ok)throw new Error(data.error||`HTTP ${res.status}`);
+  if(!data.ok)throw new Error(data.error||"Backend mengembalikan status gagal.");
+  renderResult(data);
+  document.getElementById("connection").textContent="BACKEND TERHUBUNG";
+  document.getElementById("working").textContent="Perencanaan selesai diterima dari Gemini.";
+ }catch(e){
+  document.getElementById("connection").textContent="KONEKSI / API ERROR";
+  document.getElementById("working").textContent="Tugas belum berhasil diproses.";
+  error.textContent="Gagal: "+e.message;
+  document.getElementById("discussion").innerHTML='<div class="msg"><b>SYSTEM</b><p>'+escapeHtml(e.message)+'</p></div>';
+ }finally{btn.disabled=false;btn.textContent="▶ MULAI PRODUKSI"}
+}
+function renderResult(data){
+ const p=data.plan||{},tasks=Array.isArray(p.agent_tasks)?p.agent_tasks:[];
+ const states={};tasks.forEach(t=>{if(t.agent)states[t.agent]=t.status||"Rencana siap"});
+ drawAgents(states);
+ const disc=Array.isArray(p.team_notes)?p.team_notes:[];
+ document.getElementById("discussion").innerHTML=disc.length?disc.map(m=>`<div class="msg"><b>${escapeHtml(m.agent||"TEAM")}</b><p>${escapeHtml(m.message||"")}</p></div>`).join(""):'<div class="hint">Backend belum mengirim catatan tim.</div>';
+ document.getElementById("brief").innerHTML=`<p><b>${escapeHtml(p.title||"Tanpa judul")}</b></p><p>${escapeHtml(p.concept||"")}</p><p><span class="tag">${escapeHtml(p.duration||"Durasi belum ditentukan")}</span> <span class="tag">${escapeHtml(p.format||"Format belum ditentukan")}</span></p><p><b>Hook:</b> ${escapeHtml(p.hook||"-")}</p><p><b>Jumlah adegan:</b> ${escapeHtml(p.scenes?.length??0)}</p>`;
+ document.getElementById("result").innerHTML='<div><strong>Rencana produksi berhasil dibuat</strong><br><span class="hint">Ini belum berupa file MP4. Mesin animasi dan rendering belum terhubung.</span></div>';
+ document.getElementById("resultMeta").textContent="Status: planning_ready · Request ID: "+(data.requestId||"-");
+}
+</script>
+</body>
+</html>
