@@ -3,67 +3,66 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SICHROEL Animation Engine 2.0</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SICHROEL Visual Engine 3.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:16px;background:#080d17;color:#fff;font-family:Arial,sans-serif}
+body{margin:0;padding:16px;background:#080d17;color:white;font-family:Arial,sans-serif}
 header{text-align:center;margin-bottom:20px}
-header h1{font-size:23px;letter-spacing:2px}
+header h1{letter-spacing:2px;font-size:23px}
 header p,.muted{color:#91a0b7;font-size:13px}
-.panel{max-width:650px;margin:auto;background:#111b2b;border:1px solid #263750;border-radius:14px;padding:16px;margin-bottom:16px}
+.panel{max-width:650px;margin:auto;margin-bottom:16px;padding:16px;background:#111b2b;border:1px solid #263750;border-radius:14px}
 label{display:block;font-size:13px;font-weight:bold;margin:14px 0 7px}
 input,textarea{width:100%;padding:12px;border:1px solid #344761;border-radius:8px;background:#091321;color:white;font:14px Arial}
-textarea{min-height:145px;resize:vertical;line-height:1.6}
+textarea{min-height:145px;line-height:1.6}
 .preview{width:min(100%,300px);aspect-ratio:9/16;margin:18px auto;background:#101c30;border-radius:12px;overflow:hidden;position:relative}
-.scene{position:absolute;inset:0;padding:25px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(circle at 50% 40%,#24466a,#101827 75%)}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:radial-gradient(circle at 50% 40%,#24466a,#101827 75%)}
 .tag{font-size:10px;letter-spacing:3px;color:#71d6ff}
-.headline{font-size:27px;font-weight:800;line-height:1.2;margin:18px 0;opacity:0;transform:translateY(20px)}
-.description{font-size:14px;color:#d0dceb;line-height:1.6;opacity:0;transform:translateY(15px)}
+.visual{width:100%;height:52%;display:flex;align-items:center;justify-content:center}
+.visual svg{width:100%;height:100%;overflow:visible}
+.headline{font-size:24px;font-weight:800;line-height:1.2;margin:10px 0}
+.description{font-size:13px;line-height:1.5;color:#d0dceb}
 .progress{position:absolute;bottom:0;left:0;height:4px;background:#63d5ff;width:0}
 .controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:15px}
-button{border:0;border-radius:8px;padding:12px 17px;background:#2563eb;color:white;font-weight:bold}
+button{border:0;border-radius:8px;padding:12px 16px;background:#2563eb;color:white;font-weight:bold}
 .secondary{background:#29394f}
 .status{text-align:center;color:#9eacc0;font-size:12px;margin-top:13px}
-.info{font-size:12px;color:#9eacc0;line-height:1.6}
+.note{font-size:12px;color:#9eacc0;line-height:1.6}
 </style>
 </head>
 <body>
-
 <header>
 <h1>SICHROEL GROUP</h1>
-<p>ANIMATION ENGINE — VERSION 2.0</p>
+<p>VISUAL ENGINE — VERSION 3.0</p>
 </header>
 
 <section class="panel">
 <h3>VIDEO SCRIPT EDITOR</h3>
-<p class="muted">Masukkan judul dan adegan video lu.</p>
+<p class="muted">Satu baris untuk satu adegan. Format: JUDUL | DESKRIPSI</p>
 
 <label>Judul Video</label>
 <input id="videoTitle" value="Rahasia Kecil di Balik Jendela Pesawat">
 
-<label>Adegan Video</label>
-<textarea id="script">FAKTA YANG JARANG DIKETAHUI | Ada lubang kecil di bagian bawah jendela pesawat. Tahukah kamu alasannya?
-BUKAN SEKADAR DESAIN | Jendela pesawat memiliki beberapa lapisan untuk membantu menjaga keamanan kabin.
-APA FUNGSI LUBANGNYA? | Lubang kecil itu membantu mengatur perbedaan tekanan pada lapisan jendela.
+<label>Naskah Adegan</label>
+<textarea id="script">FAKTA YANG JARANG DIKETAHUI | Ada lubang kecil di bagian bawah jendela pesawat.
+BUKAN SEKADAR DESAIN | Jendela pesawat memiliki beberapa lapisan.
+APA FUNGSI LUBANGNYA? | Lubang kecil membantu mengatur perbedaan tekanan pada lapisan jendela.
 RAHASIA DI BALIKNYA | Lubang tersebut juga membantu mengurangi embun pada jendela.
-HAL KECIL, RAHASIA BESAR | Detail sederhana ternyata punya fungsi penting dalam dunia penerbangan.</textarea>
-
-<p class="info">Format setiap baris: JUDUL ADEGAN | Penjelasan adegan. Satu baris = satu adegan.</p>
+HAL KECIL, RAHASIA BESAR | Detail sederhana punya fungsi penting dalam dunia penerbangan.</textarea>
 
 <div class="controls">
-<button id="buildButton">BUAT PREVIEW</button>
+<button id="buildButton">BUAT VISUAL</button>
 </div>
 </section>
 
 <section class="panel">
-<h3>VIDEO PREVIEW</h3>
-
+<h3>VISUAL PREVIEW</h3>
 <div class="preview">
 <div class="scene">
 <div class="tag" id="tag">SICHROEL ORIGINAL</div>
+<div class="visual" id="visual"></div>
 <div class="headline" id="headline">SICHROEL GROUP</div>
-<div class="description" id="description">Preview video akan muncul di sini.</div>
+<div class="description" id="description">Visual akan muncul di sini.</div>
 </div>
 <div class="progress" id="progress"></div>
 </div>
@@ -73,141 +72,195 @@ HAL KECIL, RAHASIA BESAR | Detail sederhana ternyata punya fungsi penting dalam 
 <button class="secondary" id="pauseButton">Ⅱ PAUSE</button>
 <button class="secondary" id="resetButton">↺ RESET</button>
 </div>
-
-<div class="status" id="status">ENGINE READY</div>
+<div class="status" id="status">VISUAL ENGINE READY</div>
+<p class="note">Ilustrasi otomatis dibuat berdasarkan kata kunci dalam judul dan deskripsi adegan.</p>
 </section>
 
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-
+const duration=5000;
 let scenes=[];
 let elapsed=0;
 let playing=false;
 let frame=null;
-let lastScene=-1;
-const sceneDuration=5000;
+let lastTime=null;
+let lastIndex=-1;
 
-function parseScenes(){
- const lines=$("script").value.split("\n")
- .map(line=>line.trim()).filter(Boolean);
-
- const result=lines.map(line=>{
-  const parts=line.split("|");
-  return {
-   title:(parts[0]||"ADEGAN").trim(),
-   description:(parts.slice(1).join("|")||"").trim()
-  };
- }).filter(scene=>scene.title);
-
- if(!result.length){
-  $("status").textContent="MASUKKAN MINIMAL SATU ADEGAN";
-  return false;
- }
-
- scenes=result;
- elapsed=0;
- stopFrame();
- lastScene=-1;
- showScene(0,0);
- $("status").textContent=scenes.length+" ADEGAN SIAP DIPUTAR";
- return true;
+function airplaneSVG(){
+return `<svg viewBox="0 0 300 260" role="img" aria-label="Ilustrasi jendela pesawat">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#70caff"/><stop offset="1" stop-color="#174c85"/></linearGradient>
+</defs>
+<rect x="35" y="12" width="230" height="235" rx="95" fill="#d8e3ee"/>
+<rect x="49" y="25" width="202" height="208" rx="82" fill="#60758e"/>
+<rect x="60" y="36" width="180" height="186" rx="72" fill="url(#sky)"/>
+<path d="M60 150 Q110 120 150 150 T240 145 V222 H60Z" fill="#b5e5ff" opacity=".5"/>
+<path d="M60 175 Q120 155 170 178 T240 170" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
+<circle cx="150" cy="228" r="5" fill="#fff"/>
+<path d="M150 228 L150 248" stroke="#fff" stroke-dasharray="3 3" stroke-width="2"/>
+<circle cx="150" cy="228" r="12" fill="none" stroke="#ffe28a" stroke-width="2"/>
+</svg>`;
 }
 
-function stopFrame(){
- playing=false;
- if(frame!==null){
-  cancelAnimationFrame(frame);
-  frame=null;
- }
+function layersSVG(){
+return `<svg viewBox="0 0 300 260" role="img" aria-label="Ilustrasi lapisan jendela">
+<rect x="48" y="25" width="28" height="205" rx="12" fill="#8ddaff" stroke="#fff" stroke-width="2"/>
+<rect x="105" y="25" width="28" height="205" rx="12" fill="#4e9ed5" stroke="#fff" stroke-width="2"/>
+<rect x="162" y="25" width="28" height="205" rx="12" fill="#8ddaff" stroke="#fff" stroke-width="2"/>
+<path d="M82 128 H98 M139 128 H155" stroke="#ffe28a" stroke-width="3" stroke-dasharray="4 4"/>
+<path d="M76 118 L88 128 L76 138 M133 118 L145 128 L133 138" stroke="#ffe28a" stroke-width="2" fill="none"/>
+<text x="207" y="82" fill="white" font-size="12">LAPISAN</text>
+<text x="207" y="98" fill="white" font-size="12">JENDELA</text>
+<text x="207" y="130" fill="#8ddaff" font-size="10">1 • 2 • 3</text>
+</svg>`;
 }
 
-function showScene(index,localTime){
- const scene=scenes[index];
- if(!scene)return;
-
- if(lastScene!==index){
-  lastScene=index;
-  $("headline").textContent=scene.title;
-  $("description").textContent=scene.description;
-  $("headline").style.opacity=0;
-  $("description").style.opacity=0;
- }
-
- const a=Math.min(Math.max(localTime/700,0),1);
- const b=Math.min(Math.max((localTime-500)/800,0),1);
-
- $("headline").style.opacity=a;
- $("headline").style.transform="translateY("+(20-20*a)+"px)";
- $("description").style.opacity=b;
- $("description").style.transform="translateY("+(15-15*b)+"px)";
- $("tag").textContent=$("videoTitle").value.trim()||"SICHROEL ORIGINAL";
+function pressureSVG(){
+return `<svg viewBox="0 0 300 260" role="img" aria-label="Ilustrasi perbedaan tekanan">
+<rect x="35" y="30" width="230" height="200" rx="22" fill="#1b3857" stroke="#8ddaff" stroke-width="3"/>
+<path d="M150 30 V230" stroke="#8ddaff" stroke-width="3" stroke-dasharray="7 6"/>
+<g fill="#ffe28a">
+<circle cx="80" cy="80" r="6"/><circle cx="110" cy="110" r="6"/>
+<circle cx="80" cy="160" r="6"/><circle cx="110" cy="190" r="6"/>
+</g>
+<g fill="#8ddaff">
+<circle cx="190" cy="80" r="6"/><circle cx="220" cy="110" r="6"/>
+<circle cx="190" cy="160" r="6"/><circle cx="220" cy="190" r="6"/>
+</g>
+<path d="M120 130 H180 M168 118 L180 130 L168 142" fill="none" stroke="#fff" stroke-width="3"/>
+<text x="70" y="55" fill="white" font-size="11">DALAM</text>
+<text x="180" y="55" fill="white" font-size="11">LUAR</text>
+</svg>`;
 }
 
-function render(timestamp){
- if(!playing)return;
+function mistSVG(){
+return `<svg viewBox="0 0 300 260" role="img" aria-label="Ilustrasi embun pada kaca">
+<rect x="40" y="22" width="220" height="216" rx="85" fill="#70bfe7" opacity=".25" stroke="#c8eeff" stroke-width="8"/>
+<g fill="#d9f5ff" opacity=".8">
+<circle cx="90" cy="80" r="5"/><circle cx="125" cy="65" r="4"/>
+<circle cx="185" cy="90" r="6"/><circle cx="210" cy="140" r="4"/>
+<circle cx="110" cy="170" r="6"/><circle cx="170" cy="195" r="4"/>
+</g>
+<path d="M80 130 Q150 80 220 130" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M205 115 L220 130 L202 140" stroke="#fff" stroke-width="4" fill="none"/>
+</svg>`;
+}
 
- const total=scenes.length*sceneDuration;
- const current=Math.min(elapsed,total);
- const index=Math.min(Math.floor(current/sceneDuration),scenes.length-1);
- const local=current-index*sceneDuration;
+function genericSVG(){
+return `<svg viewBox="0 0 300 260" role="img" aria-label="Ilustrasi ide dan pengetahuan">
+<circle cx="150" cy="120" r="78" fill="#1c4163" stroke="#75d7ff" stroke-width="3"/>
+<path d="M150 65 C100 65 91 120 122 145 C133 155 134 165 134 178 H166 C166 165 167 155 178 145 C209 120 200 65 150 65Z" fill="#ffe28a"/>
+<path d="M133 190 H167 M138 202 H162" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<path d="M150 30 V10 M65 60 L48 45 M235 60 L252 45" stroke="#75d7ff" stroke-width="4" stroke-linecap="round"/>
+</svg>`;
+}
 
- showScene(index,local);
- $("progress").style.width=(current/total*100)+"%";
- $("status").textContent="ADEGAN "+(index+1)+" / "+scenes.length;
+function getVisual(scene){
+const words=(scene.title+" "+scene.description).toLowerCase();
+if(/pesawat|jendela|lubang|penerbangan/.test(words)){
+ if(/tekanan|atur|perbedaan/.test(words))return pressureSVG();
+ if(/lapisan/.test(words))return layersSVG();
+ if(/embun|kaca/.test(words))return mistSVG();
+ return airplaneSVG();
+}
+return genericSVG();
+}
 
- if(current>=total){
-  stopFrame();
-  elapsed=total;
-  $("status").textContent="SEMUA ADEGAN SELESAI";
-  return;
- }
+function showScene(index,local){
+const s=scenes[index];
+if(!s)return;
+if(lastIndex!==index){
+ lastIndex=index;
+ $("headline").textContent=s.title;
+ $("description").textContent=s.description;
+ $("visual").innerHTML=getVisual(s);
+}
+const a=Math.min(local/650,1);
+const b=Math.min(Math.max((local-400)/700,0),1);
+$("headline").style.opacity=a;
+$("headline").style.transform="translateY("+(18-18*a)+"px)";
+$("description").style.opacity=b;
+$("description").style.transform="translateY("+(12-12*b)+"px)";
+$("tag").textContent=$("videoTitle").value.trim()||"SICHROEL ORIGINAL";
+}
 
- const delta=timestamp-(render.lastTimestamp||timestamp);
- render.lastTimestamp=timestamp;
- elapsed+=delta;
- frame=requestAnimationFrame(render);
+function build(){
+const lines=$("script").value.split("\n").map(x=>x.trim()).filter(Boolean);
+const result=lines.map(line=>{
+const p=line.split("|");
+return {title:(p[0]||"ADEGAN").trim(),description:p.slice(1).join("|").trim()};
+}).filter(x=>x.title);
+if(!result.length){
+$("status").textContent="MASUKKAN MINIMAL SATU ADEGAN";
+return false;
+}
+scenes=result;
+elapsed=0;
+lastIndex=-1;
+showScene(0,0);
+$("progress").style.width="0%";
+$("status").textContent=scenes.length+" ADEGAN BERHASIL DIBUAT";
+return true;
+}
+
+function stop(){
+playing=false;
+lastTime=null;
+if(frame!==null)cancelAnimationFrame(frame);
+frame=null;
+}
+
+function tick(time){
+if(!playing)return;
+if(lastTime!==null)elapsed+=time-lastTime;
+lastTime=time;
+const total=scenes.length*duration;
+const current=Math.min(elapsed,total);
+const index=Math.min(Math.floor(current/duration),scenes.length-1);
+showScene(index,current-index*duration);
+$("progress").style.width=(current/total*100)+"%";
+$("status").textContent="ADEGAN "+(index+1)+" / "+scenes.length;
+if(current>=total){
+stop();
+$("status").textContent="SEMUA ADEGAN SELESAI";
+return;
+}
+frame=requestAnimationFrame(tick);
 }
 
 function play(){
- if(!scenes.length&&!parseScenes())return;
- if(playing)return;
-
- if(elapsed>=scenes.length*sceneDuration){
-  elapsed=0;
-  lastScene=-1;
- }
-
- playing=true;
- render.lastTimestamp=0;
- frame=requestAnimationFrame(render);
+if(!scenes.length&&!build())return;
+if(playing)return;
+if(elapsed>=scenes.length*duration){
+elapsed=0;
+lastIndex=-1;
 }
-
-function pause(){
- stopFrame();
- $("status").textContent="ANIMASI DIJEDA";
+playing=true;
+frame=requestAnimationFrame(tick);
 }
 
 function reset(){
- stopFrame();
- elapsed=0;
- lastScene=-1;
- if(scenes.length)showScene(0,0);
- $("progress").style.width="0%";
- $("status").textContent="PREVIEW DIATUR ULANG";
+stop();
+elapsed=0;
+lastIndex=-1;
+if(scenes.length)showScene(0,0);
+$("progress").style.width="0%";
+$("status").textContent="PREVIEW DIATUR ULANG";
 }
 
 $("buildButton").addEventListener("click",()=>{
- stopFrame();
- parseScenes();
- $("progress").style.width="0%";
+stop();
+build();
 });
-
 $("playButton").addEventListener("click",play);
-$("pauseButton").addEventListener("click",pause);
+$("pauseButton").addEventListener("click",()=>{
+stop();
+$("status").textContent="ANIMASI DIJEDA";
+});
 $("resetButton").addEventListener("click",reset);
 
-parseScenes();
+build();
 })();
 </script>
 </body>
