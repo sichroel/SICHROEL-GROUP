@@ -1,966 +1,217 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SICHROEL GROUP — Panel Kontrol CEO & Kantor Digital v4</title>
-  <style>
-    :root {
-      --bg: #0b1020;
-      --panel: #131b33;
-      --panel-2: #192444;
-      --text: #f3f6ff;
-      --muted: #9fb0d6;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --border: rgba(255, 255, 255, 0.1);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    }
-
-    body {
-      background: linear-gradient(180deg, #090d1a 0%, var(--bg) 100%);
-      color: var(--text);
-      padding: 14px;
-      padding-bottom: 58px;
-      line-height: 1.45;
-    }
-
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-    }
-
-    .header {
-      background: linear-gradient(135deg, #162447, #1e3a8a);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-    }
-
-    .brand-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      background: rgba(56, 189, 248, 0.18);
-      color: #7dd3fc;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    h1 {
-      font-size: 20px;
-      margin-bottom: 4px;
-    }
-
-    .sub {
-      font-size: 13px;
-      color: #dbeafe;
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .grid-form {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .grid-form {
-        grid-template-columns: 2fr 1fr 1fr;
-      }
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    input, select {
-      width: 100%;
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    button {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 13px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.08s ease, opacity 0.15s ease;
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #062033;
-    }
-
-    .btn-success {
-      background: var(--accent-2);
-      color: #052612;
-    }
-
-    .btn-warn {
-      background: var(--warn);
-      color: #2b1800;
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
-    }
-
-    .btn-ghost {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .project-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-    }
-
-    .pill-btn {
-      white-space: nowrap;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: var(--panel-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      font-size: 12px;
-    }
-
-    .pill-btn.active {
-      background: var(--accent);
-      color: #062033;
-      border-color: var(--accent);
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .st-selesai { background: rgba(34, 197, 94, 0.2); color: #86efac; }
-    .st-berjalan, .st-sedang_berlangsung { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
-    .st-revisi { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
-    .st-antrean, .st-tertunda { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
-    .st-gagal { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
-
-    .progress-wrap {
-      width: 100%;
-      height: 8px;
-      background: var(--panel-2);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 0.35s ease;
-    }
-
-    .staff-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    @media (min-width: 640px) {
-      .staff-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .staff-item {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .staff-item.is-working {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
-    }
-
-    .staff-name {
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .staff-role {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .pulse-dot {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      margin-right: 5px;
-      animation: pulse 1s infinite alternate;
-    }
-
-    @keyframes pulse {
-      from { opacity: 0.3; transform: scale(0.85); }
-      to { opacity: 1; transform: scale(1.2); }
-    }
-
-    .info-box {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px;
-      margin-bottom: 10px;
-      font-size: 13px;
-    }
-
-    .info-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: #7dd3fc;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 5px;
-    }
-
-    .scene-box {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px;
-      margin-bottom: 8px;
-    }
-
-    .scene-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      color: #7dd3fc;
-      margin-bottom: 4px;
-    }
-
-    .subtitle-preview {
-      margin-top: 8px;
-      background: #050811;
-      border: 1px dashed rgba(56, 189, 248, 0.45);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .code-box {
-      background: #060a14;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
-      color: #cbd5e1;
-      white-space: pre-wrap;
-      max-height: 240px;
-      overflow-y: auto;
-    }
-
-    .hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid var(--accent);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      z-index: 99;
-      display: none;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sichroel Group - Studio Dashboard</title>
+<style>
+  :root {
+    --bg: #090D16;
+    --card: #131B2E;
+    --card-2: #1A243D;
+    --primary: #00FF9D;
+    --secondary: #00D4FF;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --border: rgba(0, 255, 157, 0.22);
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; padding-bottom: 60px; }
+  .header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 16px; }
+  .brand { font-weight: 800; font-size: 18px; letter-spacing: 0.5px; }
+  .brand span { color: var(--primary); }
+  .badge { background: rgba(0,255,157,0.12); color: var(--primary); padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+  h2 { margin: 0 0 12px 0; font-size: 16px; color: var(--secondary); }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; margin-top: 10px; }
+  input, textarea { width: 100%; background: var(--bg); border: 1px solid #283552; color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  input:focus, textarea:focus { outline: none; border-color: var(--primary); }
+  .btn { width: 100%; padding: 12px; border: none; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 12px; }
+  .btn-primary { background: linear-gradient(90deg, var(--primary), var(--secondary)); color: #090D16; }
+  .btn-sec { background: var(--card-2); color: var(--text); border: 1px solid #334155; }
+  .staff-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .staff { background: var(--bg); border: 1px solid #1E293B; border-radius: 10px; padding: 8px 6px; text-align: center; font-size: 11px; }
+  .staff b { display: block; color: var(--primary); font-size: 12px; margin-bottom: 2px; }
+  .scene-box { background: var(--bg); border: 1px solid #1E293B; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .scene-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--primary); font-weight: 700; margin-bottom: 6px; }
+  .proj-item { display: flex; justify-content: space-between; align-items: center; background: var(--bg); padding: 12px; border-radius: 12px; margin-bottom: 8px; border: 1px solid #1E293B; }
+  .status-pill { font-size: 11px; padding: 3px 8px; border-radius: 8px; background: rgba(0,212,255,0.15); color: var(--secondary); font-weight: 700; }
+  .dl-link { display: inline-block; background: var(--primary); color: #090D16; text-decoration: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <div class="brand-tag">SICHROEL GROUP • HYBRID 2D + 3D EDUKASI (9:16 • 1080x1920)</div>
-      <h1>Panel Kontrol CEO — Sirul</h1>
-      <div class="sub">Versi 4: Riset, Naskah, Storyboard & Paket Produksi (Suara, Audio, Animasi & Render)</div>
-    </div>
 
-    <!-- 1. BUAT PROYEK BARU -->
-    <div class="card">
-      <div class="card-title">
-        <span>1. Buat Proyek Edukasi Baru</span>
-        <span class="hint" id="storageInfo">Memuat data...</span>
-      </div>
-      <div class="grid-form">
-        <div>
-          <label for="inpTopik">Ide Topik Edukasi</label>
-          <input id="inpTopik" type="text" placeholder="Contoh: Kenapa petir menyambar sebelum suara guntur terdengar?" />
-        </div>
-        <div>
-          <label for="inpDurasi">Durasi (60–180 dtk)</label>
-          <input id="inpDurasi" type="number" min="60" max="180" value="75" />
-        </div>
-        <div>
-          <label for="inpPrioritas">Prioritas</label>
-          <select id="inpPrioritas">
-            <option value="tinggi">Tinggi</option>
-            <option value="normal" selected>Normal</option>
-            <option value="mendesak">Mendesak</option>
-            <option value="rendah">Rendah</option>
-          </select>
-        </div>
-      </div>
-      <div class="btn-row">
-        <button class="btn-primary" onclick="tambahProyek()">+ Buat & Jalankan Produksi Otomatis</button>
-      </div>
-      <p class="hint">Kategori dideteksi otomatis, lalu konten & paket produksi disusun untuk 9:16 (1080x1920).</p>
-    </div>
+<div class="header">
+  <div class="brand">SICHROEL <span>STUDIO</span></div>
+  <div class="badge">CEO PANEL • 9:16</div>
+</div>
 
-    <!-- 2. DAFTAR PROYEK & KONTROL -->
-    <div class="card">
-      <div class="card-title">
-        <span>2. Daftar Proyek & Kontrol CEO</span>
-      </div>
-      <div class="project-bar" id="projectTabs"></div>
-      <div id="activeProjectHeader"></div>
-      <div class="btn-row">
-        <button class="btn-primary" onclick="jalankanOtomasiAktif()">Jalankan / Lanjutkan Otomasi</button>
-        <button class="btn-success" onclick="setStatusProyek('selesai')">Setujui Selesai</button>
-        <button class="btn-warn" onclick="mintaRevisiProyek()">Minta Revisi</button>
-        <button class="btn-ghost" onclick="exportJSON()">Cadangkan (.JSON)</button>
-        <button class="btn-ghost" onclick="bersihkanSelesai()">Bersihkan Proyek Selesai</button>
-        <button class="btn-danger" onclick="hapusProyekAktif()">Hapus Proyek Ini</button>
-      </div>
-    </div>
-
-    <!-- 3. KANTOR DIGITAL 8 KARYAWAN AI -->
-    <div class="card">
-      <div class="card-title">
-        <span>3. Kantor Digital — 8 Karyawan AI</span>
-        <span class="hint" id="pipelineStatusText">Siap</span>
-      </div>
-      <div class="staff-grid" id="staffList"></div>
-    </div>
-
-    <!-- 4. RISET, NASKAH & STORYBOARD -->
-    <div class="card">
-      <div class="card-title">
-        <span>4. Riset, Naskah, Storyboard & Spoken Subtitle</span>
-      </div>
-      <div id="detailKonten"></div>
-    </div>
-
-    <!-- 5. PAKET PRODUKSI (OPSI C — SIAP UNTUK MESIN PERAKIT VIDEO) -->
-    <div class="card">
-      <div class="card-title">
-        <span>5. Paket Produksi (Ahmad • Fatimah • Fathur & Sandi)</span>
-      </div>
-      <div id="paketProduksiBox"></div>
-      <div class="btn-row">
-        <button class="btn-primary" onclick="salinPaketProduksi()">Salin Paket Produksi</button>
-        <button class="btn-ghost" onclick="unduhPaketJSON()">Unduh Paket (.JSON)</button>
-      </div>
-      <p class="hint">Paket ini menjadi bahan baku mesin perakit video (suara narator, musik/SFX, subtitle, dan render 1080x1920).</p>
-    </div>
+<div class="card">
+  <h2>1. Tim Produksi Otomatis (8 Divisi)</h2>
+  <div class="staff-grid" id="staffGrid">
+    <div class="staff"><b>Rahman</b>Riset</div>
+    <div class="staff"><b>Bilqis</b>Naskah</div>
+    <div class="staff"><b>Yasin</b>Storyboard</div>
+    <div class="staff"><b>Fathur</b>Visual</div>
+    <div class="staff"><b>Sandi</b>Motion</div>
+    <div class="staff"><b>Ahmad</b>Suara</div>
+    <div class="staff"><b>Fatimah</b>Subtitle</div>
+    <div class="staff"><b>Amel</b>QC Final</div>
   </div>
+</div>
 
-  <div class="toast" id="toast"></div>
+<div class="card">
+  <h2>2. Buat Tugas Video Baru</h2>
+  <label>Kode Proyek</label>
+  <input type="text" id="projId" value="SG-2026-002">
+  <label>Topik Video Edukasi</label>
+  <input type="text" id="topicInput" value="Kenapa kapal laut bisa mengapung di laut" placeholder="Ketik topik video...">
+  <button class="btn btn-primary" onclick="generateScenes()">Susun 4 Scene Otomatis</button>
+</div>
 
-  <script>
-    const STORAGE_KEY = "SICHROEL_GROUP_PROJECTS_V4";
+<div class="card" id="editorCard">
+  <h2>3. Review & Edit Naskah Scene</h2>
+  <div id="scenesContainer"></div>
+  <button class="btn btn-primary" onclick="downloadProjekJson()">Download File projek.json (Untuk Colab)</button>
+  <button class="btn btn-sec" onclick="simpanRiwayat()">Simpan ke Daftar Proyek Dashboard</button>
+</div>
 
-    const STAFF_TEMPLATE = [
-      { id: "rahman", nama: "RAHMAN", peran: "Research Director", tahap: "Tahap 2: Research & Auto-Kategori", status: "selesai" },
-      { id: "bilqis", nama: "BILQIS", peran: "Lead Scriptwriter", tahap: "Tahap 3: Scriptwriting", status: "selesai" },
-      { id: "yasin", nama: "YASIN", peran: "Storyboard Artist", tahap: "Tahap 4: Storyboard", status: "selesai" },
-      { id: "fathur", nama: "FATHUR", peran: "Art Director", tahap: "Tahap 5: Art Direction & Subtitle Style", status: "selesai" },
-      { id: "sandi", nama: "SANDI", peran: "Animation Artist", tahap: "Tahap 6–7: Aset & Animasi 2D+3D", status: "selesai" },
-      { id: "ahmad", nama: "AHMAD", peran: "Voice Director", tahap: "Tahap 8A: Suara Narator Konsisten", status: "selesai" },
-      { id: "fatimah", nama: "FATIMAH", peran: "Audio & Music Designer", tahap: "Tahap 8B: Musik, SFX & Sinkron", status: "selesai" },
-      { id: "amel", nama: "AMEL", peran: "QC & Production Manager", tahap: "Tahap 9–10: Quality Control & Render", status: "selesai" }
-    ];
+<div class="card">
+  <h2>4. Daftar Proyek & Ambil Video</h2>
+  <p style="font-size:12px; color:var(--muted); margin-top:0;">Setelah Colab selesai render, file otomatis masuk ke Google Drive folder <b>Sichroel_Output</b>.</p>
+  <div id="projectList"></div>
+  <a class="btn btn-sec" style="display:block; text-align:center; text-decoration:none;" href="https://drive.google.com/drive/my-drive" target="_blank">Buka Google Drive (Ambil MP4 Final)</a>
+</div>
 
-    let state = {
-      projects: [],
-      activeId: null
-    };
+<script>
+let currentScenes = [
+  {
+    badge: "HOOK #1",
+    judul: "Kapal Baja Ratusan Ribu Ton Bisa Mengapung?",
+    isi: "Besi padat tenggelam, tapi kapal raksasa justru mengambang santai!",
+    narasi: "Logam besi kalau dilempar ke laut pasti langsung tenggelam. Tapi kenapa kapal baja ratusan ribu ton bisa mengapung?"
+  },
+  {
+    badge: "HUKUM ARCHIMEDES",
+    judul: "Gaya Apung vs Berat Kapal",
+    isi: "Air yang dipindahkan kapal mendorong balik ke atas dengan gaya sama besar.",
+    narasi: "Rahasianya ada pada Hukum Archimedes. Benda yang masuk ke air akan mendapat gaya dorong ke atas sebesar berat air yang dipindahkannya."
+  },
+  {
+    badge: "RAHASIA RONGGA",
+    judul: "Lambung Kapal Berongga & Massa Jenis",
+    isi: "Ruang udara luas bikin massa jenis rata-rata kapal lebih ringan dari air laut.",
+    narasi: "Lambung kapal dibuat lebar dan berongga penuh udara, sehingga massa jenis rata-ratanya jauh lebih kecil daripada air laut."
+  },
+  {
+    badge: "KESIMPULAN",
+    judul: "Bentuk Lebar + Rongga Udara = Mengapung",
+    isi: "Selama air yang dipindahkan cukup berat, kapal tetap aman berlayar.",
+    narasi: "Jadi bukan karena bahannya ringan, tapi karena bentuk dan rongga udaranya. Follow Sichroel Group untuk fakta seru lainnya!"
+  }
+];
 
-    let autoTimer = null;
+function renderEditor() {
+  const box = document.getElementById("scenesContainer");
+  box.innerHTML = "";
+  currentScenes.forEach((sc, i) => {
+    box.innerHTML += `
+      <div class="scene-box">
+        <div class="scene-head"><span>SCENE ${i+1}</span><span>${sc.badge}</span></div>
+        <label>Badge</label>
+        <input type="text" value="${sc.badge}" onchange="currentScenes[${i}].badge=this.value">
+        <label>Judul Kartu</label>
+        <input type="text" value="${sc.judul}" onchange="currentScenes[${i}].judul=this.value">
+        <label>Poin Ringkas</label>
+        <input type="text" value="${sc.isi}" onchange="currentScenes[${i}].isi=this.value">
+        <label>Narasi Suara & Subtitle</label>
+        <textarea rows="2" onchange="currentScenes[${i}].narasi=this.value">${sc.narasi}</textarea>
+      </div>
+    `;
+  });
+}
 
-    function bersihkanTopik(topik) {
-      return topik
-        .replace(/^(kenapa|mengapa|bagaimana|apa itu|gimana)\s+/i, "")
-        .replace(/\?+$/, "")
-        .trim();
+function generateScenes() {
+  const topic = document.getElementById("topicInput").value.trim();
+  if (!topic) return alert("Isi topiknya dulu!");
+  if (topic.toLowerCase().includes("kapal")) {
+    renderEditor();
+    return;
+  }
+  currentScenes = [
+    {
+      badge: "FAKTA MENARIK #1",
+      judul: topic,
+      isi: "Banyak orang penasaran bagaimana fenomena ini bekerja secara ilmiah.",
+      narasi: `Pernahkah kamu bertanya-tanya, ${topic}? Mari kita bahas logika dan sains di baliknya.`
+    },
+    {
+      badge: "PENJELASAN INTI",
+      judul: "Prinsip Kerja & Hukum Alam",
+      isi: "Ada keseimbangan gaya dan struktur yang membuat hal ini terjadi.",
+      narasi: "Kuncinya terletak pada prinsip keseimbangan gaya dan cara struktur bekerja menghadapi lingkungan sekitarnya."
+    },
+    {
+      badge: "DETAIL PENTING",
+      judul: "Faktor Penentu Utama",
+      isi: "Desain dan perhitungan presisi menjadi alasan utamanya.",
+      narasi: "Dengan desain serta perhitungan yang tepat, sesuatu yang terlihat mustahil justru berjalan sangat stabil."
+    },
+    {
+      badge: "KESIMPULAN",
+      judul: "Sains Menjawab Semuanya",
+      isi: "Simpan dan bagikan video ini kalau bermanfaat!",
+      narasi: "Sekarang kamu sudah tahu rahasianya. Follow Sichroel Group untuk video edukasi menarik berikutnya!"
     }
+  ];
+  renderEditor();
+  alert("4 Scene berhasil disusun! Silakan cek atau edit teksnya sebelum download projek.json.");
+}
 
-    function deteksiKategoriOtomatis(topik) {
-      const t = topik.toLowerCase();
-      if (/pesawat|mobil|motor|kereta|kapal|mesin|rem|roket|roda|terbang/.test(t)) return "Transportasi & Mesin (Auto)";
-      if (/tubuh|jantung|otak|darah|mata|tidur|napas|kulit|otot|manusia/.test(t)) return "Tubuh Manusia (Auto)";
-      if (/petir|guntur|hujan|awan|langit|gunung|gempa|laut|angin|matahari|bulan/.test(t)) return "Fenomena Alam (Auto)";
-      if (/sejarah|penemu|ditemukan|zaman|kuno|pertama kali/.test(t)) return "Sejarah & Penemuan (Auto)";
-      if (/kulkas|ac|microwave|lampu|baterai|wifi|sinyal|kamera|hp|benda/.test(t)) return "Cara Kerja Suatu Benda (Auto)";
-      if (/listrik|gravitasi|cahaya|suara|atom|energi|teknologi|ai|robot|sains/.test(t)) return "Sains & Teknologi (Auto)";
-      return "Pengetahuan Sehari-hari (Auto)";
-    }
+function downloadProjekJson() {
+  const payload = {
+    project_id: document.getElementById("projId").value.trim() || "SG-2026-002",
+    topic: document.getElementById("topicInput").value.trim(),
+    scenes: currentScenes
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "projek.json";
+  a.click();
+  simpanRiwayat();
+}
 
-    function bersihkanNaskahUntukVoice(naskah) {
-      return naskah.replace(/\[(HOOK|INTI\s*\d*|PENUTUP)\]\s*/gi, "").trim();
-    }
+function simpanRiwayat() {
+  const list = JSON.parse(localStorage.getItem("scg_projects") || "[]");
+  const id = document.getElementById("projId").value.trim();
+  const topic = document.getElementById("topicInput").value.trim();
+  const filtered = list.filter(x => x.id !== id);
+  filtered.unshift({ id, topic, file: `${id}_FINAL.mp4`, status: "Siap Render / Cek Drive" });
+  localStorage.setItem("scg_projects", JSON.stringify(filtered));
+  renderProjects();
+}
 
-    function susunPaketProduksi(proj) {
-      const naskahBersih = bersihkanNaskahUntukVoice(proj.naskah);
-      return {
-        project_id: proj.id,
-        topik: proj.topik,
-        kategori: proj.kategori,
-        output_spec: {
-          aspect_ratio: "9:16",
-          resolution: "1080x1920",
-          fps: 30,
-          target_duration_sec: proj.durasi,
-          language: "id-ID"
-        },
-        voice_ahmad: {
-          style: "Hangat, jelas, komunikatif, edukatif",
-          tempo: "Stabil (~150 kata/menit)",
-          narration_text: naskahBersih
-        },
-        audio_fatimah: {
-          bgm: "Musik edukasi ringan & ceria (auto-ducking saat narasi aktif)",
-          sfx: ["Transisi halus per scene", "Aksen penekanan kata kunci & poin utama"],
-          subtitle_sync: "Spoken subtitle mengikuti frasa narasi di area aman layar 9:16"
-        },
-        visual_fathur_sandi: {
-          style: "Hybrid 2D + 3D Stylized Cartoon Cinematic (simpel tapi jelas)",
-          subtitle_rule: "Font sans-serif tebal & bersih, kontras/outline jelas, aman dari UI platform",
-          scenes: proj.scenes
-        }
-      };
-    }
+function renderProjects() {
+  const list = JSON.parse(localStorage.getItem("scg_projects") || "[]");
+  const el = document.getElementById("projectList");
+  if (!list.length) {
+    el.innerHTML = `<div style="font-size:12px; color:var(--muted);">Belum ada proyek tersimpan.</div>`;
+    return;
+  }
+  el.innerHTML = list.map(p => `
+    <div class="proj-item">
+      <div>
+        <div style="font-weight:700; font-size:13px;">${p.id} — ${p.topic}</div>
+        <div style="font-size:11px; color:var(--muted); margin-top:3px;">Output: ${p.file}</div>
+      </div>
+      <span class="status-pill">${p.status}</span>
+    </div>
+  `).join("");
+}
 
-    function bangunPaketKontenCerdas(topikAsli, kategori, durasi) {
-      const inti = bersihkanTopik(topikAsli);
-      const jumlahScene = durasi >= 120 ? 5 : durasi >= 90 ? 4 : 3;
-      const perScene = Math.round(durasi / jumlahScene);
-
-      const riset = {
-        intiTopik: inti,
-        kategori,
-        poinUtama: [
-          `Fokus bahasan utama: "${inti}" dijelaskan secara runtut agar mudah dicerna penonton layar vertikal 9:16.`,
-          "Setiap penyebab dan akibat dihubungkan lewat analogi visual 3D simpel serta label/panah 2D yang tegas.",
-          `Target durasi ${durasi} detik dibagi menjadi ${jumlahScene} scene (~${perScene} detik/scene) dengan ritme narasi yang jelas.`
-        ],
-        catatanAkurasi: "Gunakan istilah sederhana terlebih dahulu sebelum istilah teknis, dan pastikan spoken subtitle tidak menutupi elemen visual utama."
-      };
-
-      const naskah = [
-        `[HOOK] Pernah kepikiran tentang "${inti}"? Kelihatannya sederhana, tapi ada mekanisme menarik di baliknya.`,
-        `[INTI 1] Supaya gampang dipahami, kita lihat dulu komponen utama yang terlibat dalam ${inti}. Perubahan kecil di tahap awal sering menentukan hasil akhirnya.`,
-        `[INTI 2] Ketika prosesnya berjalan, ada interaksi gaya, aliran, atau reaksi berantai yang membuat hasilnya bisa kita rasakan langsung.`,
-        jumlahScene >= 4
-          ? `[INTI 3] Nah, bagian inilah yang paling sering terlewat: keseimbangan faktor pendukungnya menjaga proses tetap stabil dan tidak berantakan.`
-          : null,
-        `[PENUTUP] Jadi, memahami ${inti} itu bukan soal hafalan rumit, tapi melihat hubungan sebab-akibatnya dengan jelas. Seru, ya?`
-      ]
-        .filter(Boolean)
-        .join("\n\n");
-
-      const scenes = [];
-      for (let i = 0; i < jumlahScene; i++) {
-        const start = i * perScene;
-        const end = i === jumlahScene - 1 ? durasi : (i + 1) * perScene;
-        let sub = "";
-        let vis = "";
-
-        if (i === 0) {
-          sub = `Pernah kepikiran soal "${inti}"?`;
-          vis = `Adegan 3D simpel-jelas memperkenalkan objek utama "${inti}" dengan badge 2D tegas dan kamera zoom-out halus.`;
-        } else if (i === jumlahScene - 1) {
-          sub = `Intinya, ${inti} bekerja karena hubungan sebab-akibat yang jelas.`;
-          vis = `Adegan penutup 3D bersih dengan pencahayaan hangat, highlight 2D ringkas, dan transisi fade rapi.`;
-        } else if (i === 1) {
-          sub = `Mari lihat bagian utama di balik ${inti} bekerja.`;
-          vis = `Close-up objek 3D simpel dengan garis/panah 2D penunjuk arah proses dan pergerakan kamera tracking.`;
-        } else {
-          sub = `Perhatikan bagaimana tiap bagian saling memengaruhi di sini.`;
-          vis = `Diagram 2D bersih menyatu dengan objek 3D, menunjukkan perbandingan atau keseimbangan gaya/proses.`;
-        }
-
-        scenes.push({
-          no: i + 1,
-          waktu: `${start}d – ${end}d`,
-          visual: vis,
-          subtitle: sub
-        });
-      }
-
-      return { riset, naskah, scenes };
-    }
-
-    function buatProyekAwalPesawat() {
-      const topik = "Kenapa pesawat yang beratnya berton-ton bisa terbang?";
-      const kategori = "Transportasi & Mesin (Auto)";
-      const durasi = 75;
-      const paket = bangunPaketKontenCerdas(topik, kategori, durasi);
-
-      paket.riset.poinUtama = [
-        "Pesawat mengudara berkat gaya angkat (lift) sayap saat aliran udara melewatinya, bukan karena badan pesawat ringan.",
-        "Gaya dorong (thrust) mesin membuat udara mengalir cepat ke sayap; bentuk dan kemiringan sayap membelokkan udara ke bawah sehingga muncul gaya angkat ke atas.",
-        "Saat terbang stabil, gaya angkat seimbang dengan berat dan gaya dorong melawan hambatan udara."
-      ];
-      paket.naskah =
-        "Pesawat penumpang beratnya bisa ratusan ton. Aneh ya, kok besi sebesar itu bisa melayang di udara? Rahasianya ada pada sayap dan aliran udara. Mesin mendorong pesawat melaju kencang ke depan, membuat udara mengalir deras menyapu permukaan sayap. Bentuk sayap yang melengkung dan sedikit mendongak membelokkan udara ke arah bawah, sehingga sayap mendapat gaya angkat ke atas. Begitu gaya angkat mengalahkan berat pesawat, roda pun lepas landas.";
-      paket.scenes = [
-        {
-          no: 1,
-          waktu: "0d – 15d",
-          visual: "Pesawat kartun 3D putih-biru simpel melintas di langit cerah dengan badge 2D '~200+ TON' dan kamera zoom-out halus.",
-          subtitle: "Pesawat ratusan ton kok bisa melayang di udara?"
-        },
-        {
-          no: 2,
-          waktu: "15d – 45d",
-          visual: "Close-up sayap 3D simpel dengan garis aliran udara dan panah 2D 'GAYA DORONG' serta 'GAYA ANGKAT'.",
-          subtitle: "Mesin mendorong ke depan, aliran udara membelok ke bawah dan memberi gaya angkat."
-        },
-        {
-          no: 3,
-          waktu: "45d – 75d",
-          visual: "Pesawat 3D take-off mulus di atas awan dengan 4 vektor gaya rapi dan spoken subtitle aman di area bawah.",
-          subtitle: "Begitu gaya angkat mengalahkan berat pesawat, roda pun lepas landas!"
-        }
-      ];
-
-      return {
-        id: "SCG-2026-001",
-        topik,
-        kategori,
-        durasi,
-        prioritas: "tinggi",
-        status: "sedang_berlangsung",
-        dibuatPada: new Date().toISOString(),
-        ...paket,
-        staff: JSON.parse(JSON.stringify(STAFF_TEMPLATE))
-      };
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        el.style.display = "none";
-      }, 2200);
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      updateStorageInfo();
-    }
-
-    function updateStorageInfo() {
-      const raw = localStorage.getItem(STORAGE_KEY) || "";
-      const kb = (new Blob([raw]).size / 1024).toFixed(1);
-      document.getElementById("storageInfo").textContent =
-        `Lokal: ${state.projects.length} proyek (${kb} KB)`;
-    }
-
-    function loadState() {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        try {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.projects)) {
-            state = parsed;
-            if (!state.activeId && state.projects.length > 0) {
-              state.activeId = state.projects[0].id;
-            }
-            return;
-          }
-        } catch (e) {
-          console.error(e);
-        }
-      }
-      state.projects = [buatProyekAwalPesawat()];
-      state.activeId = state.projects[0].id;
-      saveState();
-    }
-
-    function getActiveProject() {
-      return state.projects.find((p) => p.id === state.activeId) || state.projects[0] || null;
-    }
-
-    function tambahProyek() {
-      const topik = document.getElementById("inpTopik").value.trim();
-      const durasi = Math.min(180, Math.max(60, parseInt(document.getElementById("inpDurasi").value || "75", 10)));
-      const prioritas = document.getElementById("inpPrioritas").value;
-
-      if (!topik) {
-        showToast("Masukkan ide topik terlebih dahulu, Pak Sirul.");
-        return;
-      }
-
-      const kategori = deteksiKategoriOtomatis(topik);
-      const paket = bangunPaketKontenCerdas(topik, kategori, durasi);
-      const num = String(state.projects.length + 1).padStart(3, "0");
-
-      const newProj = {
-        id: `SCG-2026-${num}-${Math.floor(10 + Math.random() * 89)}`,
-        topik,
-        kategori,
-        durasi,
-        prioritas,
-        status: "sedang_berlangsung",
-        dibuatPada: new Date().toISOString(),
-        ...paket,
-        staff: JSON.parse(JSON.stringify(STAFF_TEMPLATE)).map((s, idx) => ({
-          ...s,
-          status: idx === 0 ? "berjalan" : "antrean"
-        }))
-      };
-
-      state.projects.unshift(newProj);
-      state.activeId = newProj.id;
-      document.getElementById("inpTopik").value = "";
-      saveState();
-      renderAll();
-      showToast("Proyek baru dibuat! 8 Karyawan AI mulai bekerja otomatis...");
-      jalankanOtomasiAktif();
-    }
-
-    function jalankanOtomasiAktif() {
-      clearInterval(autoTimer);
-      const p = getActiveProject();
-      if (!p) return;
-
-      p.status = "sedang_berlangsung";
-      const revIdx = p.staff.findIndex((s) => s.status === "revisi");
-      if (revIdx !== -1) {
-        p.staff[revIdx].status = "berjalan";
-      } else if (!p.staff.some((s) => s.status === "berjalan")) {
-        const nextIdx = p.staff.findIndex((s) => s.status === "antrean");
-        if (nextIdx !== -1) {
-          p.staff[nextIdx].status = "berjalan";
-        }
-      }
-      saveState();
-      renderAll();
-
-      autoTimer = setInterval(() => {
-        const proj = getActiveProject();
-        if (!proj) {
-          clearInterval(autoTimer);
-          return;
-        }
-
-        const workingIdx = proj.staff.findIndex((s) => s.status === "berjalan");
-        if (workingIdx !== -1) {
-          proj.staff[workingIdx].status = "selesai";
-          const nextQueueIdx = proj.staff.findIndex((s, i) => i > workingIdx && s.status === "antrean");
-          if (nextQueueIdx !== -1) {
-            proj.staff[nextQueueIdx].status = "berjalan";
-          } else {
-            clearInterval(autoTimer);
-            showToast("Semua 8 Karyawan AI selesai! Paket produksi siap.");
-          }
-          saveState();
-          renderAll();
-        } else {
-          clearInterval(autoTimer);
-        }
-      }, 1050);
-    }
-
-    function mintaRevisiProyek() {
-      clearInterval(autoTimer);
-      const p = getActiveProject();
-      if (!p) return;
-      p.status = "revisi";
-      const yasin = p.staff.find((s) => s.id === "yasin");
-      const sandi = p.staff.find((s) => s.id === "sandi");
-      const amel = p.staff.find((s) => s.id === "amel");
-      if (yasin) yasin.status = "revisi";
-      if (sandi) sandi.status = "revisi";
-      if (amel) amel.status = "revisi";
-      saveState();
-      renderAll();
-      showToast("Revisi dikirim ke Yasin, Sandi & Amel.");
-    }
-
-    function setStatusProyek(newStatus) {
-      clearInterval(autoTimer);
-      const p = getActiveProject();
-      if (!p) return;
-      p.status = newStatus;
-      if (newStatus === "selesai") {
-        p.staff.forEach((s) => (s.status = "selesai"));
-      }
-      saveState();
-      renderAll();
-      showToast(`Status proyek: ${newStatus.toUpperCase()}`);
-    }
-
-    function hapusProyekAktif() {
-      clearInterval(autoTimer);
-      const p = getActiveProject();
-      if (!p) return;
-      state.projects = state.projects.filter((item) => item.id !== p.id);
-      state.activeId = state.projects.length > 0 ? state.projects[0].id : null;
-      saveState();
-      renderAll();
-      showToast("Proyek dihapus dari penyimpanan lokal.");
-    }
-
-    function bersihkanSelesai() {
-      clearInterval(autoTimer);
-      const before = state.projects.length;
-      state.projects = state.projects.filter((item) => item.status !== "selesai");
-      if (!state.projects.some((item) => item.id === state.activeId)) {
-        state.activeId = state.projects.length > 0 ? state.projects[0].id : null;
-      }
-      saveState();
-      renderAll();
-      const removed = before - state.projects.length;
-      showToast(removed > 0 ? `${removed} proyek selesai dibersihkan.` : "Tidak ada proyek berstatus selesai.");
-    }
-
-    function exportJSON() {
-      const blob = new Blob([JSON.stringify(state.projects, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "sichroel-group-v4-backup.json";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Cadangan JSON diunduh.");
-    }
-
-    function salinPaketProduksi() {
-      const p = getActiveProject();
-      if (!p) return;
-      const teks = JSON.stringify(susunPaketProduksi(p), null, 2);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(teks).then(
-          () => showToast("Paket produksi disalin ke clipboard!"),
-          () => showToast("Gagal menyalin otomatis, silakan unduh JSON.")
-        );
-      } else {
-        showToast("Gunakan tombol Unduh Paket (.JSON) di browser ini.");
-      }
-    }
-
-    function unduhPaketJSON() {
-      const p = getActiveProject();
-      if (!p) return;
-      const paket = susunPaketProduksi(p);
-      const blob = new Blob([JSON.stringify(paket, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${p.id}-paket-produksi.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Paket produksi (.JSON) diunduh.");
-    }
-
-    function renderAll() {
-      const tabsEl = document.getElementById("projectTabs");
-      const headerEl = document.getElementById("activeProjectHeader");
-      const staffEl = document.getElementById("staffList");
-      const detailEl = document.getElementById("detailKonten");
-      const paketEl = document.getElementById("paketProduksiBox");
-      const pipeEl = document.getElementById("pipelineStatusText");
-
-      if (state.projects.length === 0) {
-        tabsEl.innerHTML = `<span class="hint">Belum ada proyek tersimpan. Buat proyek baru di atas.</span>`;
-        headerEl.innerHTML = "";
-        staffEl.innerHTML = "";
-        detailEl.innerHTML = `<p class="hint">Tidak ada data proyek aktif.</p>`;
-        paketEl.innerHTML = `<p class="hint">Belum ada paket produksi.</p>`;
-        pipeEl.textContent = "Kosong";
-        updateStorageInfo();
-        return;
-      }
-
-      const p = getActiveProject();
-      const doneCount = p.staff.filter((s) => s.status === "selesai").length;
-      const pct = Math.round((doneCount / p.staff.length) * 100);
-      const workingStaff = p.staff.find((s) => s.status === "berjalan");
-
-      pipeEl.textContent = workingStaff
-        ? `${workingStaff.nama} sedang bekerja... (${pct}%)`
-        : `Progress: ${doneCount}/8 selesai (${pct}%)`;
-
-      tabsEl.innerHTML = state.projects
-        .map(
-          (item) =>
-            `<button class="pill-btn ${item.id === p.id ? "active" : ""}" onclick="clearInterval(autoTimer); state.activeId='${item.id}'; saveState(); renderAll();">
-              ${item.id} • ${item.topik.slice(0, 24)}${item.topik.length > 24 ? "…" : ""}
-            </button>`
-        )
-        .join("");
-
-      headerEl.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
-          <div>
-            <div style="font-size:15px; font-weight:700;">${p.topik}</div>
-            <div class="hint">ID: ${p.id} • ${p.kategori} • Durasi: ${p.durasi} dtk • Prioritas: ${p.prioritas.toUpperCase()} • 9:16 (1080x1920)</div>
-          </div>
-          <span class="badge st-${p.status}">${p.status.replace("_", " ")}</span>
-        </div>
-        <div class="progress-wrap">
-          <div class="progress-fill" style="width:${pct}%;"></div>
-        </div>
-      `;
-
-      staffEl.innerHTML = p.staff
-        .map(
-          (s) => `
-          <div class="staff-item ${s.status === "berjalan" ? "is-working" : ""}">
-            <div>
-              <div class="staff-name">
-                ${s.status === "berjalan" ? '<span class="pulse-dot"></span>' : ""}
-                ${s.nama} — <span style="color:#7dd3fc;">${s.peran}</span>
-              </div>
-              <div class="staff-role">${s.tahap}</div>
-            </div>
-            <span class="badge st-${s.status}">${s.status}</span>
-          </div>
-        `
-        )
-        .join("");
-
-      const poinHtml = (p.riset?.poinUtama || [])
-        .map((pt) => `<li style="margin-left:16px; margin-bottom:4px;">${pt}</li>`)
-        .join("");
-
-      detailEl.innerHTML = `
-        <div class="info-box">
-          <div class="info-label">Riset & Poin Edukasi — Rahman</div>
-          <div>${poinHtml}</div>
-          <div class="hint">${p.riset?.catatanAkurasi || ""}</div>
-        </div>
-        <div class="info-box">
-          <div class="info-label">Naskah Lengkap — Bilqis (${p.durasi} detik)</div>
-          <div style="white-space:pre-line;">${p.naskah}</div>
-        </div>
-        <div class="info-label" style="margin-top:8px;">Storyboard & Spoken Subtitle — Yasin (9:16 • 1080x1920)</div>
-        ${p.scenes
-          .map(
-            (sc) => `
-            <div class="scene-box">
-              <div class="scene-head">
-                <span>Scene ${sc.no}</span>
-                <span>${sc.waktu}</span>
-              </div>
-              <div style="font-size:13px;">${sc.visual}</div>
-              <div class="subtitle-preview">💬 "${sc.subtitle}"</div>
-            </div>
-          `
-          )
-          .join("")}
-      `;
-
-      const paket = susunPaketProduksi(p);
-      paketEl.innerHTML = `
-        <div class="info-box">
-          <div class="info-label">Ringkasan Spesifikasi Mesin Perakit</div>
-          <div>• Format: <b>${paket.output_spec.aspect_ratio}</b> (${paket.output_spec.resolution}, ${paket.output_spec.fps} fps, ${paket.output_spec.target_duration_sec} dtk)</div>
-          <div>• Suara (Ahmad): ${paket.voice_ahmad.style} • ${paket.voice_ahmad.tempo}</div>
-          <div>• Audio (Fatimah): ${paket.audio_fatimah.bgm}</div>
-          <div>• Visual & Subtitle (Fathur & Sandi): ${paket.visual_fathur_sandi.style}</div>
-        </div>
-        <div class="code-box">${JSON.stringify(paket, null, 2)}</div>
-      `;
-
-      updateStorageInfo();
-    }
-
-    loadState();
-    renderAll();
-  </script>
+renderEditor();
+renderProjects();
+</script>
 </body>
 </html>
